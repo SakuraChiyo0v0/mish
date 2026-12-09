@@ -330,5 +330,9 @@
   "This file is not a mish report.": "这不是 mish 报告文件。",
   "Save the current chart as a .mish SVG image report": "把当前图表保存为 .mish SVG 报告",
   "Save the current scope tree as a .mish log report": "把当前范围目录树保存为 .mish 日志报告",
-  "Waiting for the first health response.": "等待首次健康检查响应。"
+  "Waiting for the first health response.": "等待首次健康检查响应。",
+  "Language": "语言",
+  "Interface language": "界面语言",
+  "English interface": "英文界面",
+  "Chinese interface": "中文界面"
 }

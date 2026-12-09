@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from "../lib/i18n";
+  import { t, getLang, setLang, type Lang } from "../lib/i18n";
   import type { DriveInfo, HealthResponse, ScanSummary } from "@mish/api-types";
 
   import { deleteScan, downloadExport, errorDocs, errorMessage, runGc } from "../lib/api.js";
@@ -254,6 +254,38 @@
               <span class="layout-choice-desc">{entry.description}</span>
             </span>
             {#if entry.id === layout}
+              <span class="layout-tick"><Icon name="check" size={13} /></span>
+            {/if}
+          </button>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div class="title">
+        <Icon name="info" size={15} />
+        <h2>{t("Language")}</h2>
+      </div>
+      <span class="muted">{t("stored in this browser")}</span>
+    </div>
+    <div class="layout-picker">
+      <span class="layout-label">{t("Interface language")}</span>
+      <div class="layout-options" role="group" aria-label={t("Language")}>
+        {#each [{ id: "en", name: "English", desc: "English interface" }, { id: "zh", name: "中文", desc: "Chinese interface" }] as entry (entry.id)}
+          <button
+            type="button"
+            class="layout-choice"
+            class:active={entry.id === lang}
+            aria-pressed={entry.id === lang}
+            onclick={() => { if (entry.id !== lang) setLang(entry.id as Lang); }}
+          >
+            <span class="layout-choice-main">
+              <span class="layout-choice-name">{entry.name}</span>
+              <span class="layout-choice-desc">{t(entry.desc)}</span>
+            </span>
+            {#if entry.id === lang}
               <span class="layout-tick"><Icon name="check" size={13} /></span>
             {/if}
           </button>
