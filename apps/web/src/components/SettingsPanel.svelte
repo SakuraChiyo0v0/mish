@@ -41,6 +41,8 @@
     onchanged,
   }: Props = $props();
 
+  let lang: Lang = getLang();
+
   let checked = $state<Set<string>>(new Set());
   let busy = $state(false);
   let error = $state<unknown>(null);
