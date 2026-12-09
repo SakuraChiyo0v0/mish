@@ -487,13 +487,11 @@
 <style>
   .settings {
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: 1rem;
     min-width: 0;
-    min-height: 0;
     padding: 1rem;
-    overflow: auto;
+    overflow: visible;
   }
 
   .settings-head p {

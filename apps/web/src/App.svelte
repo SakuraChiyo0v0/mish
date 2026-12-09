@@ -1918,7 +1918,9 @@ import Treemap from "./components/Treemap.svelte";
 
   .page-settings {
     padding: 0;
-    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
   }
 
   .stat-grid {
