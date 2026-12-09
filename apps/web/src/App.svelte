@@ -979,7 +979,7 @@ import Treemap from "./components/Treemap.svelte";
     </div>
 
     <nav class="sidebar-nav" aria-label="Views">
-      {#each NAV_GROUPS as group (group.label)}
+      {#each NAV_GROUPS as group (group.items[0]?.id ?? group.label)}
         <div class="nav-group">
           <span class="nav-label">{group.label}</span>
           {#each group.items as entry (entry.id)}

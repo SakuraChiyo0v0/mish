@@ -326,7 +326,7 @@
           <div class="panel">
             {#if card.facts.length > 0}
               <dl class="facts">
-                {#each card.facts as fact (fact.label)}
+                {#each card.facts as fact, i (i)}
                   <dt>{fact.label}</dt>
                   <dd>{fact.value}</dd>
                 {/each}
