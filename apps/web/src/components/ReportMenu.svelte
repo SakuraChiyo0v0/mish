@@ -215,16 +215,16 @@
     class:active={open}
     aria-haspopup="menu"
     aria-expanded={open}
-    title="Export or import a .mish report"
+    title="导出或导入 .mish 报告"
     onclick={toggle}
   >
     <Icon name="download" size={15} />
-    <span class="label">Export</span>
+    <span class="label">导出</span>
   </button>
 
   {#if open}
     <div class="menu" role="menu" aria-label="Reports">
-      <p class="menu-title">Export report</p>
+      <p class="menu-title">导出报告</p>
       <button
         type="button"
         role="menuitem"
@@ -236,7 +236,7 @@
         onclick={() => void exportImage()}
       >
         <Icon name="pie-chart" size={14} />
-        <span class="item-label">Chart image</span>
+        <span class="item-label">图表图片</span>
         <span class="ext">.mish</span>
       </button>
       <button
@@ -250,7 +250,7 @@
         onclick={() => void exportMixed()}
       >
         <Icon name="layers" size={14} />
-        <span class="item-label">Mixed report</span>
+        <span class="item-label">混合报告</span>
         <span class="ext">.mish</span>
       </button>
       <button
@@ -264,22 +264,22 @@
         onclick={() => void exportTree()}
       >
         <Icon name="list" size={14} />
-        <span class="item-label">Tree log</span>
+        <span class="item-label">树日志</span>
         <span class="ext">.mish</span>
       </button>
       <div class="separator"></div>
       <button type="button" role="menuitem" class="item" disabled={busy} onclick={pickFile}>
         <Icon name="upload" size={14} />
-        <span class="item-label">Import report…</span>
+        <span class="item-label">导入报告…</span>
       </button>
       {#if busy}
-        <p class="status" role="status">Working…</p>
+        <p class="status" role="status">处理中…</p>
       {/if}
       {#if error}
         <p class="status error" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
       {/if}

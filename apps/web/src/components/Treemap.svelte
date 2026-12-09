@@ -193,7 +193,7 @@
     bind:this={canvas}
     role="button"
     tabindex="0"
-    aria-label="Disk usage treemap"
+    aria-label="磁盘占用矩形树图"
     onclick={handleClick}
     onmousemove={handleMove}
     onmouseleave={handleLeave}

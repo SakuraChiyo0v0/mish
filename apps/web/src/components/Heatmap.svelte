@@ -48,12 +48,12 @@
   </div>
 
   <div class="legend">
-    <span class="muted">less</span>
+    <span class="muted">更少</span>
     <span class="swatch" style="--i: 0.15"></span>
     <span class="swatch" style="--i: 0.45"></span>
     <span class="swatch" style="--i: 0.75"></span>
     <span class="swatch" style="--i: 1"></span>
-    <span class="muted">more (bytes)</span>
+    <span class="muted">更多（字节）</span>
   </div>
 </div>
 

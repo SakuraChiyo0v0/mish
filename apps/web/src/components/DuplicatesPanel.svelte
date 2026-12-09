@@ -69,7 +69,7 @@
 
 <div class="duplicates">
   <div class="toolbar">
-    <div class="toggle" role="group" aria-label="Duplicate match mode">
+    <div class="toggle" role="group" aria-label="重复项匹配方式">
       <button
         type="button"
         class:active={mode === "name+size"}
@@ -86,9 +86,9 @@
       </button>
     </div>
     {#if loading && groups.length > 0}
-      <span class="busy" role="status" aria-label="Scanning for duplicates">
-        <Spinner size={12} label="Scanning for duplicates" />
-        <span>Scanning…</span>
+      <span class="busy" role="status" aria-label="查找重复文件">
+        <Spinner size={12} label="查找重复文件" />
+        <span>扫描中…</span>
       </span>
     {/if}
     <span class="muted summary">
@@ -97,19 +97,19 @@
   </div>
 
   {#if loading && groups.length === 0}
-    <p class="state" role="status" aria-label="Scanning for duplicates">
-      <Spinner size={16} label="Scanning for duplicates" />
-      <span>Scanning for duplicates…</span>
+    <p class="state" role="status" aria-label="查找重复文件">
+      <Spinner size={16} label="查找重复文件" />
+      <span>查找重复文件…</span>
     </p>
   {:else if error}
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {:else if groups.length === 0}
-    <p class="state">No duplicate files found in this scope.</p>
+    <p class="state">该范围内没有重复文件。</p>
   {:else}
     <ul class="groups">
       {#each groups as group, index (index)}

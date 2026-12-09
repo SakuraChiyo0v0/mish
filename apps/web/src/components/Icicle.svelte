@@ -27,7 +27,7 @@
   });
 </script>
 
-<div class="icicle" role="group" aria-label="Icicle chart of disk usage">
+<div class="icicle" role="group" aria-label="磁盘占用冰柱图">
   {#each rows as row, depth (depth)}
     <div class="row" style="height: {100 / Math.max(rows.length, 1)}%">
       {#each row as rect (rect.node.id)}

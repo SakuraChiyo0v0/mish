@@ -43,23 +43,23 @@
 <div class="report">
   <dl class="meta">
     <div>
-      <dt>Type</dt>
+      <dt>种类</dt>
       <dd>{reportTypeLabel(report.type)}</dd>
     </div>
     <div>
-      <dt>View</dt>
+      <dt>视图</dt>
       <dd>{report.view}</dd>
     </div>
     <div>
-      <dt>Created</dt>
+      <dt>创建时间</dt>
       <dd>{createdLabel}</dd>
     </div>
     <div>
-      <dt>Snapshot</dt>
+      <dt>快照</dt>
       <dd title={report.snapshot.id ?? ""}>{report.snapshot.root ?? report.snapshot.id ?? "—"}</dd>
     </div>
     <div class="wide">
-      <dt>Scope</dt>
+      <dt>范围</dt>
       <dd title={scopeLabel}>{scopeLabel}</dd>
     </div>
   </dl>
@@ -85,7 +85,7 @@
   {#if report.type === "tree" || report.type === "mixed"}
     {#if flat}
       <div class="tree-head">
-        <h3>Tree</h3>
+        <h3>目录树</h3>
         <span class="muted">
           {flat.total.toLocaleString()} node{flat.total === 1 ? "" : "s"}
           {#if flat.truncated}

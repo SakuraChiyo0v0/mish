@@ -48,12 +48,12 @@
 </script>
 
 {#if active.length > 0}
-  <aside class="toasts" aria-live="polite" aria-label="Running scans">
+  <aside class="toasts" aria-live="polite" aria-label="运行中的扫描">
     {#each active as scan (scan.scanId)}
       <div class="toast">
         <div class="row">
           <span class="dot"></span>
-          <strong>Scanning</strong>
+          <strong>扫描中</strong>
           <span class="state">{scan.state}</span>
         </div>
         <div class="path" title={scan.currentPath ?? ""}>{scan.currentPath ?? "starting…"}</div>

@@ -12,7 +12,7 @@
   const max = $derived(items.reduce((acc, bucket) => Math.max(acc, bucket.size), 0) || 1);
 </script>
 
-<div class="histogram" role="group" aria-label="Size histogram">
+<div class="histogram" role="group" aria-label="大小分布直方图">
   {#each items as bucket (bucket.key)}
     <div
       class="col"

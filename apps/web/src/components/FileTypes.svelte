@@ -28,10 +28,10 @@
 {#if groups.length > 0}
   <div class="file-types">
     <div class="head">
-      <h3>Main file types</h3>
+      <h3>主要文件类型</h3>
       <span class="muted">{formatBytes(total)} in scope</span>
       {#if selected !== null}
-        <button type="button" class="link" onclick={() => onselect(null)}>Clear filter</button>
+        <button type="button" class="link" onclick={() => onselect(null)}>清除筛选</button>
       {/if}
     </div>
     <ul class="groups">

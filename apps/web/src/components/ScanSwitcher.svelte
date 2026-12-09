@@ -81,7 +81,7 @@
   </button>
 
   {#if open}
-    <ul class="menu" role="listbox" aria-label="Snapshots">
+    <ul class="menu" role="listbox" aria-label="快照列表">
       {#each scans as scan (scan.id)}
         {@const meta = stateMeta(scan.state)}
         <li>

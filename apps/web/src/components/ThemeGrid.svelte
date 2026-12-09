@@ -11,7 +11,7 @@
   let { theme, onselect }: Props = $props();
 </script>
 
-<div class="grid" role="group" aria-label="Colour theme">
+<div class="grid" role="group" aria-label="配色主题">
   {#each THEMES as entry (entry.id)}
     <button
       type="button"

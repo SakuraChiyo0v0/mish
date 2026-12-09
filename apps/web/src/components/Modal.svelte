@@ -58,7 +58,7 @@
           <p>{subtitle}</p>
         {/if}
       </div>
-      <button type="button" class="close" onclick={onclose} aria-label="Close dialog">
+      <button type="button" class="close" onclick={onclose} aria-label="关闭对话框">
         <Icon name="x-circle" size={18} />
       </button>
     </header>

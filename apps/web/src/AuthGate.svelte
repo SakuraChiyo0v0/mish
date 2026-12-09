@@ -42,22 +42,22 @@
 
 {#if phase === "checking"}
   <main class="gate">
-    <p class="muted">Connecting to mish…</p>
+    <p class="muted">正在连接 mish…</p>
   </main>
 {:else if phase === "login"}
   <main class="gate">
     <form class="card" onsubmit={submit}>
       <h1>mish</h1>
-      <p class="muted">This server requires an access token.</p>
+      <p class="muted">此服务器需要访问令牌。</p>
       <label>
-        <span>Token</span>
+        <span>令牌</span>
         <input type="password" bind:value={token} autocomplete="off" spellcheck="false" />
       </label>
       {#if error}
         <p class="error" role="alert">
           {isUnauthorized(error) ? "That token was rejected." : errorMessage(error)}
           {#if errorDocs(error)}
-            <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+            <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
           {/if}
         </p>
       {/if}

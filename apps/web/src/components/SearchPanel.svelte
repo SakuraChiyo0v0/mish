@@ -72,29 +72,29 @@
 <div class="search">
   <form onsubmit={submit}>
     <label>
-      <span>Name</span>
+      <span>名称</span>
       <input type="text" bind:value={q} placeholder="contains…" />
     </label>
     <label>
-      <span>Extension</span>
+      <span>扩展名</span>
       <input type="text" bind:value={ext} placeholder="log" />
     </label>
     <label>
-      <span>Kind</span>
+      <span>类型</span>
       <select bind:value={kind}>
-        <option value="">any</option>
-        <option value="file">file</option>
-        <option value="directory">directory</option>
-        <option value="symlink">symlink</option>
-        <option value="special">special</option>
+        <option value="">任意</option>
+        <option value="file">文件</option>
+        <option value="directory">目录</option>
+        <option value="symlink">符号链接</option>
+        <option value="special">特殊</option>
       </select>
     </label>
     <label>
-      <span>Min bytes</span>
+      <span>最小字节</span>
       <input type="number" min="0" bind:value={sizeMin} placeholder="0" />
     </label>
     <label>
-      <span>Max bytes</span>
+      <span>最大字节</span>
       <input type="number" min="0" bind:value={sizeMax} placeholder="∞" />
     </label>
     <button type="submit" disabled={loading}>{loading ? "Searching…" : "Search"}</button>
@@ -104,25 +104,25 @@
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {:else if loading}
     <p class="state" role="status" aria-label="Searching">
       <Spinner size={16} label="Searching" />
-      <span>Searching…</span>
+      <span>搜索中…</span>
     </p>
   {:else if searched && results.length === 0}
-    <p class="state">No matches.</p>
+    <p class="state">无匹配结果。</p>
   {:else if results.length > 0}
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th class="num">Allocated</th>
-            <th class="num">Apparent</th>
-            <th>Kind</th>
+            <th>名称</th>
+            <th class="num">已分配</th>
+            <th class="num">表观大小</th>
+            <th>类型</th>
           </tr>
         </thead>
         <tbody>

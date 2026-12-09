@@ -110,93 +110,93 @@ import Treemap from "./components/Treemap.svelte";
   const VIEWS: ViewDef[] = [
     {
       id: "dashboard",
-      label: "Drives",
+      label: "磁盘",
       icon: "hard-drive",
-      hint: "Host filesystems and their newest snapshots",
+      hint: "宿主文件系统及其最新快照",
     },
     {
       id: "treemap",
-      label: "Treemap",
+      label: "矩形树图",
       icon: "treemap",
-      hint: "Area-proportional map of the current scope",
+      hint: "按面积比例展示当前范围",
     },
     {
       id: "sunburst",
-      label: "Sunburst",
+      label: "旭日图",
       icon: "pie-chart",
-      hint: "Radial hierarchy of the current scope",
+      hint: "当前范围的径向层级",
     },
     {
       id: "icicle",
-      label: "Icicle",
+      label: "冰柱图",
       icon: "layers",
-      hint: "Layered hierarchy of the current scope",
+      hint: "当前范围的层级结构",
     },
     {
       id: "bubble",
-      label: "Bubble",
+      label: "气泡图",
       icon: "bubbles",
-      hint: "Packed bubbles for the current scope",
+      hint: "当前范围的气泡图",
     },
     {
       id: "bars",
-      label: "Bars",
+      label: "柱状排行",
       icon: "bar-chart",
-      hint: "Largest items in the current scope",
+      hint: "当前范围内最大的条目",
     },
     {
       id: "histogram",
-      label: "Histogram",
+      label: "直方图",
       icon: "activity",
-      hint: "Size distribution across the scope",
+      hint: "范围内的大小分布",
     },
     {
       id: "heatmap",
-      label: "Heatmap",
+      label: "热力图",
       icon: "grid",
-      hint: "Directory density across the scope",
+      hint: "范围内目录密度",
     },
     {
       id: "extensions",
-      label: "Extensions",
+      label: "扩展名统计",
       icon: "file",
-      hint: "Space used by file type",
+      hint: "按文件类型统计",
     },
     {
       id: "age",
-      label: "Age",
+      label: "历史时长",
       icon: "clock",
-      hint: "Space by modification age",
+      hint: "按修改时间统计",
     },
     {
       id: "owners",
-      label: "Owners",
+      label: "所有者",
       icon: "users",
-      hint: "Space by file owner",
+      hint: "按文件所有者统计",
     },
     {
       id: "docker",
       label: "Docker",
       icon: "box",
-      hint: "Read-only container footprint",
+      hint: "只读容器占用",
     },
     {
       id: "duplicates",
-      label: "Duplicates",
+      label: "重复文件",
       icon: "copy",
-      hint: "Repeated files and the space they waste",
+      hint: "重复文件及其浪费的空间",
     },
     {
       id: "diff",
-      label: "Diff",
+      label: "对比",
       icon: "git-compare",
-      hint: "Compare two snapshots",
+      hint: "对比两个快照",
     },
     {
       id: "schedules",
-      label: "Schedules",
+      label: "定时任务",
       icon: "calendar",
-      hint: "Recurring scans",
+      hint: "周期扫描",
     },
   ];
 
@@ -206,21 +206,21 @@ import Treemap from "./components/Treemap.svelte";
   }
 
   const NAV_GROUPS: NavGroup[] = [
-    { label: "Overview", items: VIEWS.filter((entry) => entry.id === "dashboard") },
+    { label: "概览", items: VIEWS.filter((entry) => entry.id === "dashboard") },
     {
-      label: "Analyze",
+      label: "分析",
       items: VIEWS.filter((entry) =>
         ["treemap", "sunburst", "icicle", "bubble", "bars"].includes(entry.id),
       ),
     },
     {
-      label: "Insights",
+      label: "分析",
       items: VIEWS.filter((entry) =>
         ["histogram", "heatmap", "extensions", "age", "owners"].includes(entry.id),
       ),
     },
     {
-      label: "Operate",
+      label: "操作区",
       items: VIEWS.filter((entry) =>
         ["docker", "duplicates", "diff", "schedules"].includes(entry.id),
       ),
@@ -341,9 +341,9 @@ import Treemap from "./components/Treemap.svelte";
     if (id === "settings") {
       return {
         id,
-        label: "Settings",
+        label: "设置",
         icon: "settings",
-        hint: "Runtime status, snapshots and appearance",
+        hint: "运行状态、快照与外观",
       };
     }
     return (
@@ -954,7 +954,7 @@ import Treemap from "./components/Treemap.svelte";
   <p class="state err" role="alert">
     {errorMessage(value)}
     {#if errorDocs(value)}
-      <a class="error-fix" href={errorDocs(value)} target="_blank" rel="noreferrer">How to fix</a>
+      <a class="error-fix" href={errorDocs(value)} target="_blank" rel="noreferrer">怎么解决</a>
     {/if}
   </p>
 {/snippet}
@@ -965,12 +965,12 @@ import Treemap from "./components/Treemap.svelte";
       <Logo size={32} />
       <div class="brand-text">
         <strong>mish</strong>
-        <span>disk analyzer</span>
+        <span>磁盘分析器</span>
       </div>
       <button
         type="button"
         class="icon-button sidebar-close"
-        aria-label="Close navigation"
+        aria-label="关闭导航"
         onclick={() => (sidebarOpen = false)}
       >
         <Icon name="x" size={16} />
@@ -993,7 +993,7 @@ import Treemap from "./components/Treemap.svelte";
               <span class="nav-icon"><Icon name={entry.icon} size={16} /></span>
               <span class="nav-text">{entry.label}</span>
               {#if entry.id === "docker"}
-                <span class="nav-badge">RO</span>
+                <span class="nav-badge">只读</span>
               {/if}
             </button>
           {/each}
@@ -1010,7 +1010,7 @@ import Treemap from "./components/Treemap.svelte";
         onclick={() => go("settings")}
       >
         <span class="nav-icon"><Icon name="settings" size={16} /></span>
-        <span class="nav-text">Settings</span>
+        <span class="nav-text">设置</span>
       </button>
     </div>
   </aside>
@@ -1019,7 +1019,7 @@ import Treemap from "./components/Treemap.svelte";
     <button
       type="button"
       class="sidebar-scrim"
-      aria-label="Close navigation"
+      aria-label="关闭导航"
       onclick={() => (sidebarOpen = false)}
     ></button>
   {/if}
@@ -1030,7 +1030,7 @@ import Treemap from "./components/Treemap.svelte";
         <button
           type="button"
           class="icon-button menu-toggle"
-          aria-label="Open navigation"
+          aria-label="打开导航"
           onclick={() => (sidebarOpen = true)}
         >
           <Icon name="menu" size={17} />
@@ -1068,8 +1068,8 @@ import Treemap from "./components/Treemap.svelte";
           class:active={searchOpen}
           disabled={!selectedId}
           aria-pressed={searchOpen}
-          aria-label="Search"
-          title="Search (Ctrl K)"
+          aria-label="搜索"
+          title="搜索（Ctrl K）"
           onclick={toggleSearch}
         >
           <Icon name="search" size={16} />
@@ -1077,7 +1077,7 @@ import Treemap from "./components/Treemap.svelte";
         </button>
         <button type="button" class="action primary new-scan" onclick={openLauncher}>
           <Icon name="plus" size={15} />
-          <span class="btn-label">New scan</span>
+          <span class="btn-label">新建扫描</span>
         </button>
       </div>
     </header>
@@ -1088,13 +1088,13 @@ import Treemap from "./components/Treemap.svelte";
           <div class="panel-head">
             <div class="panel-title">
               <span class="panel-icon"><Icon name="search" size={15} /></span>
-              <h2>Search</h2>
+              <h2>搜索</h2>
               <span class="kbd kbd-inline">Ctrl K</span>
             </div>
             <button
               type="button"
               class="icon-button"
-              aria-label="Close search"
+              aria-label="关闭搜索"
               onclick={() => (searchOpen = false)}
             >
               <Icon name="x" size={16} />
@@ -1115,12 +1115,12 @@ import Treemap from "./components/Treemap.svelte";
 
           <div class="stat-grid">
             <article class="stat">
-              <span class="stat-label">Filesystems</span>
+              <span class="stat-label">文件系统数</span>
               <strong>{drives.length}</strong>
               <span class="stat-meta">{formatBytes(totalCapacity)} total capacity</span>
             </article>
             <article class="stat">
-              <span class="stat-label">Snapshots</span>
+              <span class="stat-label">快照列表</span>
               <strong>{completedScans.length}</strong>
               <span class="stat-meta">
                 {#if scans.length > completedScans.length}
@@ -1131,7 +1131,7 @@ import Treemap from "./components/Treemap.svelte";
               </span>
             </article>
             <article class="stat">
-              <span class="stat-label">Latest index</span>
+              <span class="stat-label">最新索引</span>
               <strong>{newestCompleted ? formatBytes(newestCompleted.bytesAlloc) : "—"}</strong>
               <span class="stat-meta">
                 {#if newestCompleted}
@@ -1142,9 +1142,9 @@ import Treemap from "./components/Treemap.svelte";
               </span>
             </article>
             <article class="stat">
-              <span class="stat-label">Coverage</span>
+              <span class="stat-label">覆盖率</span>
               <strong>{coveredDriveCount}/{drives.length}</strong>
-              <span class="stat-meta">filesystems with a snapshot</span>
+              <span class="stat-meta">个文件系统有快照</span>
             </article>
           </div>
 
@@ -1152,7 +1152,7 @@ import Treemap from "./components/Treemap.svelte";
             <div class="panel-head">
               <div class="panel-title">
                 <span class="panel-icon"><Icon name="hard-drive" size={15} /></span>
-                <h2>Mounted drives</h2>
+                <h2>已挂载磁盘</h2>
               </div>
               <div class="panel-tools">
                 <span class="pill">{viewSummary}</span>
@@ -1195,7 +1195,7 @@ import Treemap from "./components/Treemap.svelte";
             <p class="subtitle">
               Container, image, volume and mount footprint. Every call is read-only.
             </p>
-            <span class="pill">read-only</span>
+            <span class="pill">只读模式</span>
           </div>
           <section class="panel panel-fill">
             <div class="view-host">
@@ -1211,13 +1211,13 @@ import Treemap from "./components/Treemap.svelte";
                 <div class="panel-head">
                   <div class="panel-title">
                     <span class="panel-icon"><Icon name="layers" size={15} /></span>
-                    <h2>Container overlay tree</h2>
+                    <h2>容器叠加树</h2>
                   </div>
                   <button
                     type="button"
                     class="icon-button"
                     onclick={() => (sideTreeNodeId = null)}
-                    aria-label="Close tree panel"
+                    aria-label="关闭树面板"
                   >
                     <Icon name="x" size={16} />
                   </button>
@@ -1226,7 +1226,7 @@ import Treemap from "./components/Treemap.svelte";
                   {#if sideTreeNodeId !== null && tree && (tree.children ?? []).length > 0}
                     <Icicle root={tree} onselect={() => (sideTreeNodeId = null)} />
                   {:else if sideTreeNodeId !== null}
-                    <p class="state">No tree data available for this node.</p>
+                    <p class="state">该节点没有树数据。</p>
                   {/if}
                 </div>
               </section>
@@ -1236,7 +1236,7 @@ import Treemap from "./components/Treemap.svelte";
       {:else if view === "schedules"}
         <main class="page page-solo">
           <div class="page-head">
-            <p class="subtitle">Run recurring read-only scans on a cron expression.</p>
+            <p class="subtitle">按 cron 规则周期性执行只读扫描。</p>
             <span class="pill">{viewSummary}</span>
           </div>
           <section class="panel panel-fill">
@@ -1262,7 +1262,7 @@ import Treemap from "./components/Treemap.svelte";
       {:else if view === "diff" && selectedId}
         <main class="page page-solo">
           <div class="page-head">
-            <p class="subtitle">Compare the selected snapshot against a baseline.</p>
+            <p class="subtitle">把当前快照与基准快照对比。</p>
             <span class="pill">{viewSummary}</span>
           </div>
           <section class="panel panel-fill">
@@ -1275,12 +1275,10 @@ import Treemap from "./components/Treemap.svelte";
         <main class="empty-main">
           <section class="empty-card">
             <Logo size={48} />
-            <h2>No snapshot selected</h2>
-            <p>Start a read-only scan to explore disk usage on this host.</p>
+            <h2>未选择快照</h2>
+            <p>先跑一次只读扫描，查看本机磁盘占用。</p>
             <button type="button" class="action primary" onclick={openLauncher}>
-              <Icon name="plus" size={15} />
-              New scan
-            </button>
+              <Icon name="plus" size={15} />新建扫描</button>
           </section>
         </main>
       {:else}
@@ -1303,31 +1301,27 @@ import Treemap from "./components/Treemap.svelte";
                   <DriveStats drive={activeDrive} />
                 </div>
                 {#if view === "treemap"}
-                  <div class="segmented" role="group" aria-label="Colour mode">
+                  <div class="segmented" role="group" aria-label="配色模式">
                     <button
                       type="button"
                       class:active={colorMode === "size"}
-                      title="Colour tiles by size"
+                      title="按大小着色"
                       onclick={() => (colorMode = "size")}
                     >
-                      <Icon name="pie-chart" size={12} />
-                      Size
-                    </button>
+                      <Icon name="pie-chart" size={12} />大小</button>
                     <button
                       type="button"
                       class:active={colorMode === "ext"}
-                      title="Colour tiles by extension"
+                      title="按扩展名着色"
                       onclick={() => (colorMode = "ext")}
                     >
-                      <Icon name="file" size={12} />
-                      Extension
-                    </button>
+                      <Icon name="file" size={12} />扩展名</button>
                   </div>
                 {/if}
                 {#if loading || tileBusy}
-                  <span class="busy" role="status" aria-label="Loading view">
-                    <Spinner size={12} label="Loading view" />
-                    <span>Loading…</span>
+                  <span class="busy" role="status" aria-label="加载视图">
+                    <Spinner size={12} label="加载视图" />
+                    <span>加载中…</span>
                   </span>
                 {/if}
                 <span class="pill">{viewSummary}</span>
@@ -1336,9 +1330,9 @@ import Treemap from "./components/Treemap.svelte";
             <div class="view-host" class:stacked={view === "extensions"} bind:this={treemapHost}>
               {#if view === "treemap"}
                 {#if loading && tiles.length === 0}
-                  <p class="state" role="status" aria-label="Loading tiles">
-                    <Spinner size={16} label="Loading tiles" />
-                    <span>Loading tiles…</span>
+                  <p class="state" role="status" aria-label="加载区块">
+                    <Spinner size={16} label="加载区块" />
+                    <span>加载区块…</span>
                   </p>
                 {:else if error}
                   {@render errorLine(error)}
@@ -1349,9 +1343,9 @@ import Treemap from "./components/Treemap.svelte";
                 {/if}
               {:else if isHierarchyView}
                 {#if viewLoading}
-                  <p class="state" role="status" aria-label="Loading hierarchy">
-                    <Spinner size={16} label="Loading hierarchy" />
-                    <span>Loading hierarchy…</span>
+                  <p class="state" role="status" aria-label="加载层级">
+                    <Spinner size={16} label="加载层级" />
+                    <span>加载层级…</span>
                   </p>
                 {:else if viewError}
                   {@render errorLine(viewError)}
@@ -1372,9 +1366,9 @@ import Treemap from "./components/Treemap.svelte";
                 {/if}
               {:else if view === "bars"}
                 {#if viewLoading}
-                  <p class="state" role="status" aria-label="Loading nodes">
-                    <Spinner size={16} label="Loading nodes" />
-                    <span>Loading nodes…</span>
+                  <p class="state" role="status" aria-label="加载节点">
+                    <Spinner size={16} label="加载节点" />
+                    <span>加载节点…</span>
                   </p>
                 {:else if viewError}
                   {@render errorLine(viewError)}
@@ -1385,9 +1379,9 @@ import Treemap from "./components/Treemap.svelte";
                 {/if}
               {:else if view === "heatmap"}
                 {#if viewLoading}
-                  <p class="state" role="status" aria-label="Loading heatmap">
-                    <Spinner size={16} label="Loading heatmap" />
-                    <span>Loading heatmap…</span>
+                  <p class="state" role="status" aria-label="加载热力图">
+                    <Spinner size={16} label="加载热力图" />
+                    <span>加载热力图…</span>
                   </p>
                 {:else if viewError}
                   {@render errorLine(viewError)}
@@ -1398,9 +1392,9 @@ import Treemap from "./components/Treemap.svelte";
                 {/if}
               {:else if view === "histogram"}
                 {#if viewLoading}
-                  <p class="state" role="status" aria-label="Loading histogram">
-                    <Spinner size={16} label="Loading histogram" />
-                    <span>Loading histogram…</span>
+                  <p class="state" role="status" aria-label="加载直方图">
+                    <Spinner size={16} label="加载直方图" />
+                    <span>加载直方图…</span>
                   </p>
                 {:else if viewError}
                   {@render errorLine(viewError)}
@@ -1411,9 +1405,9 @@ import Treemap from "./components/Treemap.svelte";
                 {/if}
               {:else if view === "extensions"}
                 {#if viewLoading}
-                  <p class="state" role="status" aria-label="Loading breakdown">
-                    <Spinner size={16} label="Loading breakdown" />
-                    <span>Loading breakdown…</span>
+                  <p class="state" role="status" aria-label="加载分类统计">
+                    <Spinner size={16} label="加载分类统计" />
+                    <span>加载分类统计…</span>
                   </p>
                 {:else if viewError}
                   {@render errorLine(viewError)}
@@ -1433,9 +1427,9 @@ import Treemap from "./components/Treemap.svelte";
                 {/if}
               {:else}
                 {#if viewLoading}
-                  <p class="state" role="status" aria-label="Loading breakdown">
-                    <Spinner size={16} label="Loading breakdown" />
-                    <span>Loading breakdown…</span>
+                  <p class="state" role="status" aria-label="加载分类统计">
+                    <Spinner size={16} label="加载分类统计" />
+                    <span>加载分类统计…</span>
                   </p>
                 {:else if viewError}
                   {@render errorLine(viewError)}
@@ -1453,13 +1447,13 @@ import Treemap from "./components/Treemap.svelte";
             class:dragging={resizingTree}
             role="slider"
             aria-orientation="vertical"
-            aria-label="Tree panel width"
+            aria-label="树面板宽度"
             aria-valuemin={Math.round(MIN_TREE_SHARE * 100)}
             aria-valuemax={Math.round(MAX_TREE_SHARE * 100)}
             aria-valuenow={Math.round(treeShare * 100)}
             aria-valuetext={`${Math.round(treeShare * 100)}%`}
             tabindex="0"
-            title="Drag to resize the tree · double-click to reset"
+            title="拖动调整树面板宽度 · 双击复位"
             onpointerdown={startTreeResize}
             onpointermove={moveTreeResize}
             onpointerup={endTreeResize}
@@ -1474,12 +1468,12 @@ import Treemap from "./components/Treemap.svelte";
             <div class="panel-head">
               <div class="panel-title">
                 <span class="panel-icon"><Icon name="list" size={15} /></span>
-                <h2>Tree</h2>
+                <h2>目录树</h2>
               </div>
               <div class="panel-tools">
                 <span class="pill">{childTotal.toLocaleString()} items</span>
                 {#if childBusy}
-                  <Spinner size={12} label="Loading items in scope" />
+                  <Spinner size={12} label="加载范围内条目" />
                 {/if}
               </div>
             </div>
@@ -1510,17 +1504,17 @@ import Treemap from "./components/Treemap.svelte";
   </div>
 
   {#if swhitching}
-    <div class="overlay" role="status" aria-label="Loading snapshot">
+    <div class="overlay" role="status" aria-label="加载快照">
       <div class="overlay-card">
-        <Spinner size={26} label="Loading snapshot" />
-        <span>Loading snapshot…</span>
+        <Spinner size={26} label="加载快照" />
+        <span>加载快照…</span>
       </div>
     </div>
   {/if}
 
   {#if launcherOpen}
     <Modal
-      title="New scan"
+      title="新建扫描"
       subtitle="Read-only scan of a host filesystem"
       onclose={() => (launcherOpen = false)}
     >
@@ -1530,7 +1524,7 @@ import Treemap from "./components/Treemap.svelte";
 
   {#if reportView}
     <Modal
-      title="Imported report"
+      title="已导入报告"
       subtitle={`${reportTypeLabel(reportView.type)} · ${reportView.view}`}
       onclose={() => (reportView = null)}
       wide

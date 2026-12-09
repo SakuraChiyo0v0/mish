@@ -160,7 +160,7 @@
 
 <div class="docker">
   <section class="block">
-    <h3>Locate a path or id</h3>
+    <h3>定位路径或 ID</h3>
     <p class="muted small">
       Paste a host path or an id fragment (e.g. an overlay layer id) to find the container/stack
       that owns it.
@@ -176,7 +176,7 @@
         type="text"
         bind:value={locateQuery}
         placeholder="ff50410b4133… or /mnt/…"
-        aria-label="Path or id"
+        aria-label="路径或 ID"
       />
       <button type="submit" disabled={locating}>{locating ? "…" : "Locate"}</button>
     </form>
@@ -196,9 +196,9 @@
   </section>
 
   {#if loading && !isEmpty}
-    <p class="busy" role="status" aria-label="Refreshing Docker">
-      <Spinner size={12} label="Refreshing Docker" />
-      <span>Refreshing Docker…</span>
+    <p class="busy" role="status" aria-label="刷新 Docker 数据">
+      <Spinner size={12} label="刷新 Docker 数据" />
+      <span>刷新 Docker 数据…</span>
     </p>
   {/if}
 
@@ -206,20 +206,20 @@
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {:else if loading && isEmpty}
-    <p class="state" role="status" aria-label="Loading Docker">
-      <Spinner size={16} label="Loading Docker" />
-      <span>Loading Docker…</span>
+    <p class="state" role="status" aria-label="加载 Docker 数据">
+      <Spinner size={16} label="加载 Docker 数据" />
+      <span>加载 Docker 数据…</span>
     </p>
   {:else}
     <section class="block">
       <div class="container-controls">
-        <h3>Containers <span class="muted">{containers.length}</span></h3>
+        <h3>容器列表<span class="muted">{containers.length}</span></h3>
         <div class="container-toolbar">
-          <span class="toolbar-label" id="view-label">View</span>
+          <span class="toolbar-label" id="view-label">视图</span>
           <div class="toggle-group" role="group" aria-labelledby="view-label">
             <button
               type="button"
@@ -238,24 +238,24 @@
               Table
             </button>
           </div>
-          <label class="toolbar-label" for="container-sort">Sort by</label>
+          <label class="toolbar-label" for="container-sort">排序方式</label>
           <select id="container-sort" bind:value={sortBy}>
-            <option value="size">Size</option>
-            <option value="created">Date created</option>
-            <option value="state">Running state</option>
+            <option value="size">大小</option>
+            <option value="created">创建日期</option>
+            <option value="state">运行状态</option>
           </select>
           <button
             type="button"
             class:desc={sortDir === "desc"}
             onclick={() => (sortDir = sortDir === "desc" ? "asc" : "desc")}
-            aria-label="Toggle sort direction"
+            aria-label="切换排序方向"
           >
             {sortDir === "desc" ? "▾" : "▴"}
           </button>
         </div>
       </div>
       {#if containers.length === 0}
-        <p class="muted small">No containers found. Docker may be unavailable.</p>
+        <p class="muted small">没有容器信息，Docker 可能不可用。</p>
       {:else if view === "cards"}
         <div class="cards">
           {#each sortedContainers as container (container.id)}
@@ -276,11 +276,11 @@
                 </p>
               {/if}
               <dl>
-                <div><dt>RW</dt><dd>{formatBytes(container.sizeRw ?? 0)}</dd></div>
-                <div><dt>RootFS</dt><dd>{formatBytes(container.sizeRootFs ?? 0)}</dd></div>
-                <div><dt>Mounts</dt><dd>{container.mounts.length}</dd></div>
+                <div><dt>读写</dt><dd>{formatBytes(container.sizeRw ?? 0)}</dd></div>
+                <div><dt>根文件系统</dt><dd>{formatBytes(container.sizeRootFs ?? 0)}</dd></div>
+                <div><dt>挂载点</dt><dd>{container.mounts.length}</dd></div>
                 {#if container.created !== undefined}
-                  <div><dt>Created</dt><dd>{formatAgo(container.created / 1e6)}</dd></div>
+                  <div><dt>创建时间</dt><dd>{formatAgo(container.created / 1e6)}</dd></div>
                 {/if}
               </dl>
               {#if sample}
@@ -305,7 +305,7 @@
                     <button
                       type="button"
                       class="node-link"
-                      title="Explore overlay upper layer"
+                      title="查看叠加上层"
                       onclick={() => void exploreOverlay(scanId, container.id, "upper")}
                     >
                       Upper
@@ -315,7 +315,7 @@
                     <button
                       type="button"
                       class="node-link"
-                      title="Explore overlay lower layers"
+                      title="查看叠加下层"
                       onclick={() => void exploreOverlay(scanId, container.id, "lower")}
                     >
                       Lower
@@ -325,7 +325,7 @@
                     <button
                       type="button"
                       class="node-link"
-                      title="Explore merged overlay"
+                      title="查看合并层"
                       onclick={() => void exploreOverlay(scanId, container.id, "merged")}
                     >
                       Merged
@@ -341,16 +341,16 @@
           <table>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>State</th>
-                <th class="ellipsis" title="Image">Image</th>
-                <th class="num">Size RW</th>
-                <th class="num">Created</th>
-                <th class="num">Mounts</th>
+                <th>名称</th>
+                <th>状态</th>
+                <th class="ellipsis" title="镜像">镜像</th>
+                <th class="num">大小（读写）</th>
+                <th class="num">创建时间</th>
+                <th class="num">挂载点</th>
                 <th class="num">CPU</th>
-                <th class="num">MEM</th>
+                <th class="num">内存</th>
                 {#if scanId}
-                  <th class="num">Overlay</th>
+                  <th class="num">叠加层</th>
                 {/if}
               </tr>
             </thead>
@@ -390,7 +390,7 @@
                         <button
                           type="button"
                           class="node-link"
-                          title="Explore overlay upper layer"
+                          title="查看叠加上层"
                           onclick={() => void exploreOverlay(scanId, container.id, "upper")}
                         >
                           Upper
@@ -402,7 +402,7 @@
                         <button
                           type="button"
                           class="node-link"
-                          title="Explore overlay lower layers"
+                          title="查看叠加下层"
                           onclick={() => void exploreOverlay(scanId, container.id, "lower")}
                         >
                           Lower
@@ -412,7 +412,7 @@
                         <button
                           type="button"
                           class="node-link"
-                          title="Explore merged overlay"
+                          title="查看合并层"
                           onclick={() => void exploreOverlay(scanId, container.id, "merged")}
                         >
                           Merged
@@ -432,18 +432,18 @@
     </section>
 
     <section class="block">
-      <h3>Images <span class="muted">{images.length}</span></h3>
+      <h3>镜像列表<span class="muted">{images.length}</span></h3>
       {#if images.length === 0}
-        <p class="muted small">No images reported.</p>
+        <p class="muted small">没有镜像信息。</p>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Repository</th>
-                <th class="num">Size</th>
-                <th class="num">Shared</th>
-                <th class="num">Containers</th>
+                <th>仓库</th>
+                <th class="num">大小</th>
+                <th class="num">共享</th>
+                <th class="num">容器列表</th>
               </tr>
             </thead>
             <tbody>
@@ -462,18 +462,18 @@
     </section>
 
     <section class="block">
-      <h3>Volumes <span class="muted">{volumes.length}</span></h3>
+      <h3>卷<span class="muted">{volumes.length}</span></h3>
       {#if volumes.length === 0}
-        <p class="muted small">No volumes reported.</p>
+        <p class="muted small">没有卷信息。</p>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Driver</th>
-                <th class="num">Size</th>
-                <th class="num">Refs</th>
+                <th>名称</th>
+                <th>驱动</th>
+                <th class="num">大小</th>
+                <th class="num">引用</th>
               </tr>
             </thead>
             <tbody>
@@ -492,20 +492,20 @@
     </section>
 
     <section class="block">
-      <h3>Mounts <span class="muted">{allMounts.length}</span></h3>
+      <h3>挂载点<span class="muted">{allMounts.length}</span></h3>
       {#if allMounts.length === 0}
-        <p class="muted small">No mounts reported.</p>
+        <p class="muted small">没有挂载信息。</p>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Container</th>
-                <th>Kind</th>
-                <th>Source → Destination</th>
-                <th>Mode</th>
-                <th class="num">Node</th>
-                <th class="num">Size</th>
+                <th>容器</th>
+                <th>类型</th>
+                <th>源 → 目标</th>
+                <th>模式</th>
+                <th class="num">节点</th>
+                <th class="num">大小</th>
               </tr>
             </thead>
             <tbody>

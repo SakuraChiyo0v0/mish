@@ -50,7 +50,7 @@
 </script>
 
 <div class="bubble" bind:this={container}>
-  <svg viewBox="0 0 {VIEW} {VIEW}" role="group" aria-label="Bubble chart of disk usage">
+  <svg viewBox="0 0 {VIEW} {VIEW}" role="group" aria-label="磁盘占用气泡图">
     {#each circles as circle (circle.node.id)}
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions a11y_no_static_element_interactions a11y_no_noninteractive_tabindex -->
       <g

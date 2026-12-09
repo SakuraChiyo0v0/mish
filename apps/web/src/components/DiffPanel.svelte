@@ -97,46 +97,46 @@
 <div class="diff">
   <div class="toolbar">
     <label>
-      <span>Baseline</span>
-      <select bind:value={otherId} aria-label="Baseline scan">
-        <option value="" disabled>Select baseline</option>
+      <span>基准</span>
+      <select bind:value={otherId} aria-label="基准快照">
+        <option value="" disabled>选择基准</option>
         {#each candidates as scan (scan.id)}
           <option value={scan.id}>{scan.roots.join(", ") || scan.id}</option>
         {/each}
       </select>
     </label>
     {#if loading && result}
-      <span class="busy" role="status" aria-label="Comparing snapshots">
-        <Spinner size={12} label="Comparing snapshots" />
-        <span>Comparing…</span>
+      <span class="busy" role="status" aria-label="对比快照">
+        <Spinner size={12} label="对比快照" />
+        <span>对比中…</span>
       </span>
     {/if}
   </div>
 
   {#if candidates.length === 0}
-    <p class="state">No other completed scans to compare against.</p>
+    <p class="state">没有其他可对比的已完成快照。</p>
   {:else if otherId.length === 0}
-    <p class="state">Select a baseline scan to compare.</p>
+    <p class="state">选择要对比的基准快照。</p>
   {:else if loading && !result}
-    <p class="state" role="status" aria-label="Comparing snapshots">
-      <Spinner size={16} label="Comparing snapshots" />
-      <span>Comparing…</span>
+    <p class="state" role="status" aria-label="对比快照">
+      <Spinner size={16} label="对比快照" />
+      <span>对比中…</span>
     </p>
   {:else if error}
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {:else if result}
     <dl class="totals">
       <div>
-        <dt>Before</dt>
+        <dt>之前</dt>
         <dd>{formatBytes(result.totals.before)}</dd>
       </div>
       <div>
-        <dt>After</dt>
+        <dt>之后</dt>
         <dd>{formatBytes(result.totals.after)}</dd>
       </div>
       <div>
@@ -148,11 +148,11 @@
         </dd>
       </div>
       <div>
-        <dt>Added</dt>
+        <dt>新增</dt>
         <dd class="pos">+{formatBytes(result.totals.added)}</dd>
       </div>
       <div>
-        <dt>Removed</dt>
+        <dt>已删除</dt>
         <dd class="neg">−{formatBytes(result.totals.removed)}</dd>
       </div>
     </dl>
@@ -164,19 +164,19 @@
           <span class="muted">{section.entries.length.toLocaleString()}</span>
         </h3>
         {#if section.entries.length === 0}
-          <p class="muted small">None.</p>
+          <p class="muted small">无。</p>
         {:else}
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Path</th>
+                  <th>路径</th>
                   {#if section.compare}
-                    <th class="num">Before</th>
-                    <th class="num">After</th>
+                    <th class="num">之前</th>
+                    <th class="num">之后</th>
                     <th class="num">Δ</th>
                   {:else}
-                    <th class="num">Size</th>
+                    <th class="num">大小</th>
                   {/if}
                 </tr>
               </thead>

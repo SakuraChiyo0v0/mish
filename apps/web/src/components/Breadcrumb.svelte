@@ -11,7 +11,7 @@
   const items = $derived(breadcrumbItems(path));
 </script>
 
-<nav aria-label="Breadcrumb">
+<nav aria-label="路径导航">
   {#each items as item (item.kind === "gap" ? "gap" : item.crumb.id)}
     {#if item.kind === "gap"}
       <span class="sep" aria-hidden="true">/</span>

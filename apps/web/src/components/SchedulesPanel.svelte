@@ -94,7 +94,7 @@
   <form class="form" onsubmit={handleAdd}>
     <div class="fields">
       <label class="field">
-        <span class="label">Roots</span>
+        <span class="label">根路径</span>
         <input
           type="text"
           bind:value={rootsInput}
@@ -104,7 +104,7 @@
         />
       </label>
       <label class="field">
-        <span class="label">Cron</span>
+        <span class="label">定时规则</span>
         <input
           type="text"
           bind:value={cronInput}
@@ -115,7 +115,7 @@
       </label>
       <label class="check">
         <input type="checkbox" bind:checked={enabledInput} />
-        <span>Enabled</span>
+        <span>已启用</span>
       </label>
       <button type="submit" class="add" disabled={busy}>{busy ? "Adding…" : "Add"}</button>
     </div>
@@ -127,33 +127,33 @@
       <p class="state err" role="alert">
         {errorMessage(formError)}
         {#if errorDocs(formError)}
-          <a class="error-fix" href={errorDocs(formError)} target="_blank" rel="noreferrer">How to fix</a>
+          <a class="error-fix" href={errorDocs(formError)} target="_blank" rel="noreferrer">怎么解决</a>
         {/if}
       </p>
     {/if}
   </form>
 
   {#if loading && schedules.length > 0}
-    <p class="busy" role="status" aria-label="Refreshing schedules">
-      <Spinner size={12} label="Refreshing schedules" />
-      <span>Refreshing schedules…</span>
+    <p class="busy" role="status" aria-label="刷新定时任务">
+      <Spinner size={12} label="刷新定时任务" />
+      <span>刷新定时任务…</span>
     </p>
   {/if}
 
   {#if loading && schedules.length === 0}
-    <p class="state" role="status" aria-label="Loading schedules">
-      <Spinner size={16} label="Loading schedules" />
-      <span>Loading schedules…</span>
+    <p class="state" role="status" aria-label="加载定时任务">
+      <Spinner size={16} label="加载定时任务" />
+      <span>加载定时任务…</span>
     </p>
   {:else if error}
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {:else if schedules.length === 0}
-    <p class="state">No schedules configured.</p>
+    <p class="state">尚未配置定时任务。</p>
   {:else}
     <ul class="list">
       {#each schedules as schedule (schedule.id)}
@@ -172,9 +172,7 @@
             class="delete"
             disabled={busy}
             onclick={() => void handleDelete(schedule.id)}
-          >
-            Delete
-          </button>
+          >删除</button>
         </li>
       {/each}
     </ul>

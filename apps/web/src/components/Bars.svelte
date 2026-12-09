@@ -41,12 +41,8 @@
 
 <div class="bars">
   <div class="metric-toggle" role="group" aria-label="Metric">
-    <button type="button" class:active={metric === "alloc"} onclick={() => (metric = "alloc")}>
-      Allocated
-    </button>
-    <button type="button" class:active={metric === "apparent"} onclick={() => (metric = "apparent")}>
-      Apparent
-    </button>
+    <button type="button" class:active={metric === "alloc"} onclick={() => (metric = "alloc")}>已分配</button>
+    <button type="button" class:active={metric === "apparent"} onclick={() => (metric = "apparent")}>表观大小</button>
   </div>
   <ol class="list">
     {#each rows as row (row.node.id)}

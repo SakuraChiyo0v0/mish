@@ -84,7 +84,7 @@
 
   {#if orderedMounts.length > 0}
     <fieldset class="mounts" disabled={busy}>
-      <legend>Drive / mount on the host</legend>
+      <legend>宿主磁盘 / 挂载点</legend>
       <ul class="mount-list">
         {#each orderedMounts as mount (mount.path)}
           {@const system = isSystemMount(mount.path)}
@@ -109,7 +109,7 @@
               </span>
               <span class="mount-side">
                 {#if system}
-                  <span class="sys-badge">System mount point</span>
+                  <span class="sys-badge">系统挂载点</span>
                 {/if}
                 {#if picked}
                   <span class="picked" aria-label="Selected">
@@ -126,7 +126,7 @@
 
   <form onsubmit={submit}>
     <div class="field">
-      <label for="scan-roots">Root paths</label>
+      <label for="scan-roots">根路径</label>
       <div class="path-row">
         <input
           id="scan-roots"
@@ -148,7 +148,7 @@
     </label>
 
     <div class="field">
-      <label for="scan-exclusions">Exclude paths (globs, one per line or comma-separated)</label>
+      <label for="scan-exclusions">排除路径（glob，每行一条或逗号分隔）</label>
       <input
         id="scan-exclusions"
         type="text"
@@ -160,9 +160,9 @@
   </form>
 
   {#if busy}
-    <p class="busy" role="status" aria-label="Starting the scan">
-      <Spinner size={12} label="Starting the scan" />
-      <span>Starting the scan…</span>
+    <p class="busy" role="status" aria-label="正在启动扫描">
+      <Spinner size={12} label="正在启动扫描" />
+      <span>正在启动扫描…</span>
     </p>
   {/if}
 
@@ -170,7 +170,7 @@
     <p class="error" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {/if}

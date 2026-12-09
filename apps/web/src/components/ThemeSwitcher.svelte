@@ -54,7 +54,7 @@
     class:open
     aria-haspopup="dialog"
     aria-expanded={open}
-    title="Theme and layout"
+    title="主题与布局"
     onclick={() => (open = !open)}
   >
     <Icon name="palette" size={15} />
@@ -63,10 +63,10 @@
   </button>
 
   {#if open}
-    <div class="menu" role="dialog" aria-label="Theme and layout">
+    <div class="menu" role="dialog" aria-label="主题与布局">
       <div class="section">
-        <span class="section-label">Theme</span>
-        <ul class="options" role="listbox" aria-label="Colour theme">
+        <span class="section-label">主题</span>
+        <ul class="options" role="listbox" aria-label="配色主题">
           {#each THEMES as entry (entry.id)}
             <li role="presentation">
               <button
@@ -97,8 +97,8 @@
       </div>
 
       <div class="section">
-        <span class="section-label">Layout</span>
-        <div class="options" role="group" aria-label="Layout">
+        <span class="section-label">布局</span>
+        <div class="options" role="group" aria-label="布局">
           {#each LAYOUTS as entry (entry.id)}
             <button
               type="button"

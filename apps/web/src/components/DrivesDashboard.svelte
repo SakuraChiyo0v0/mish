@@ -107,24 +107,24 @@
     const facts: Fact[] = [];
 
     const model = modelOf(stats);
-    if (model) facts.push({ label: "Model", value: model });
-    if (stats.serial) facts.push({ label: "Serial", value: stats.serial });
-    if (stats.kernelName) facts.push({ label: "Device", value: stats.kernelName });
+    if (model) facts.push({ label: "型号", value: model });
+    if (stats.serial) facts.push({ label: "序列号", value: stats.serial });
+    if (stats.kernelName) facts.push({ label: "设备", value: stats.kernelName });
     if (stats.backingDevices && stats.backingDevices.length > 0) {
-      facts.push({ label: "Backed by", value: stats.backingDevices.join(", ") });
+      facts.push({ label: "存储后端", value: stats.backingDevices.join(", ") });
     }
 
     const kind = diskKind(stats);
-    if (kind) facts.push({ label: "Type", value: kind });
-    if (stats.transport) facts.push({ label: "Bus", value: stats.transport });
-    if (drive.fstype) facts.push({ label: "Filesystem", value: drive.fstype });
+    if (kind) facts.push({ label: "种类", value: kind });
+    if (stats.transport) facts.push({ label: "总线", value: stats.transport });
+    if (drive.fstype) facts.push({ label: "文件系统", value: drive.fstype });
     if (stats.logicalBlockSize !== undefined) {
       const physical = stats.physicalBlockSize;
       const size =
         physical !== undefined && physical !== stats.logicalBlockSize
           ? `${stats.logicalBlockSize} / ${physical} B`
           : `${stats.logicalBlockSize} B`;
-      facts.push({ label: "Block size", value: size });
+      facts.push({ label: "块大小", value: size });
     }
 
     if (stats.inodesTotal !== undefined && stats.inodesTotal > 0) {
@@ -132,7 +132,7 @@
         stats.inodesUsed ?? Math.max(0, stats.inodesTotal - (stats.inodesFree ?? 0));
       const pct = percent(usedInodes, stats.inodesTotal).toFixed(0);
       facts.push({
-        label: "Inodes",
+        label: "Inode 数",
         value: `${formatCount(usedInodes)} of ${formatCount(stats.inodesTotal)} (${pct}%)`,
       });
     }
@@ -140,22 +140,22 @@
     if (stats.bytesRead !== undefined) {
       const ops = formatCount(stats.readsCompleted ?? 0);
       facts.push({
-        label: "Read",
+        label: "读取",
         value: `${formatBytes(stats.bytesRead)} · ${ops} ops`,
       });
     }
     if (stats.bytesWritten !== undefined) {
       const ops = formatCount(stats.writesCompleted ?? 0);
       facts.push({
-        label: "Written",
+        label: "写入",
         value: `${formatBytes(stats.bytesWritten)} · ${ops} ops`,
       });
     }
     if (stats.busyPct !== undefined) {
-      facts.push({ label: "Busy", value: `${stats.busyPct.toFixed(0)}% since boot` });
+      facts.push({ label: "繁忙度", value: `${stats.busyPct.toFixed(0)}% since boot` });
     }
     if (stats.ioInProgress !== undefined && stats.ioInProgress > 0) {
-      facts.push({ label: "In flight", value: String(stats.ioInProgress) });
+      facts.push({ label: "进行中", value: String(stats.ioInProgress) });
     }
 
     return facts;
@@ -218,9 +218,9 @@
   <div class="head">
     <p class="hint">
       {#if loading}
-        <span class="busy" role="status" aria-label="Reading host filesystems">
-          <Spinner size={12} label="Reading host filesystems" />
-          <span>Reading host filesystems…</span>
+        <span class="busy" role="status" aria-label="读取宿主文件系统">
+          <Spinner size={12} label="读取宿主文件系统" />
+          <span>正在读取宿主文件系统…</span>
         </span>
       {:else if drives.length === 0}
         No host filesystem is visible at <code>{hostRoot}</code>. Mount a drive read-only there
@@ -229,9 +229,7 @@
         {drives.length} filesystems mounted read-only under <code>{hostRoot}</code>
       {/if}
     </p>
-    <button type="button" class="action" disabled={loading} onclick={onrefresh}>
-      Refresh
-    </button>
+    <button type="button" class="action" disabled={loading} onclick={onrefresh}>刷新</button>
   </div>
 
   {#if warning}
@@ -244,7 +242,7 @@
     <p class="err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {/if}
@@ -253,7 +251,7 @@
     <p class="err" role="alert">
       {errorMessage(scanError)}
       {#if errorDocs(scanError)}
-        <a class="error-fix" href={errorDocs(scanError)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(scanError)} target="_blank" rel="noreferrer">怎么解决</a>
       {/if}
     </p>
   {/if}
@@ -268,7 +266,7 @@
           </span>
           <span class="tags">
             {#if card.system}
-              <span class="pill system">System mount point</span>
+              <span class="pill system">系统挂载点</span>
             {/if}
             {#if card.drive.fstype}
               <span class="pill">{card.drive.fstype}</span>
@@ -276,7 +274,7 @@
             {#if card.temperatureLabel}
               <span
                 class="pill temp {card.temperatureClass}"
-                title="Temperature reported by the host hwmon sensor"
+                title="宿主 hwmon 传感器温度"
               >
                 <Icon name="thermometer" size={11} />
                 {card.temperatureLabel}
@@ -301,9 +299,7 @@
             class:on={tabOf(card.key) === "details"}
             aria-pressed={tabOf(card.key) === "details"}
             onclick={() => setTab(card.key, "details")}
-          >
-            Details
-          </button>
+          >详情</button>
         </div>
 
         {#if tabOf(card.key) === "usage"}
@@ -321,8 +317,8 @@
               <p class="meta">{formatBytes(card.used)} used · {card.usedPct.toFixed(0)}%</p>
             {:else}
               <div class="meter unknown"></div>
-              <p class="cap">Capacity unavailable</p>
-              <p class="meta">the host reports no filesystem stats for this mount</p>
+              <p class="cap">容量不可用</p>
+              <p class="meta">宿主未提供该挂载点的文件系统统计</p>
             {/if}
           </div>
         {:else}
@@ -335,10 +331,10 @@
                 {/each}
               </dl>
               {#if card.drive.stats?.bytesRead !== undefined}
-                <p class="note">I/O counters are cumulative since boot.</p>
+                <p class="note">I/O 计数为开机以来累计值。</p>
               {/if}
             {:else}
-              <p class="empty">No hardware counters are exposed for this mount.</p>
+              <p class="empty">该挂载点没有硬件计数器。</p>
             {/if}
           </div>
         {/if}
@@ -353,9 +349,7 @@
 
         <div class="actions">
           {#if card.scannId}
-            <button type="button" class="action" onclick={() => onopen(card.scannId ?? "")}>
-              Open
-            </button>
+            <button type="button" class="action" onclick={() => onopen(card.scannId ?? "")}>打开</button>
           {/if}
           <button
             type="button"
