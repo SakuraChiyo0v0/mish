@@ -102,7 +102,7 @@
         <pre class="log">{logPreview}</pre>
         {#if report.treeText.length > logPreview.length}
           <p class="muted more">
-            Log preview truncated; the full log is in the report file.
+            {t("Log preview truncated; the full log is in the report file.")}
           </p>
         {/if}
       {:else}

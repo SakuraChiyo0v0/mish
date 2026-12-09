@@ -1109,8 +1109,7 @@ import Treemap from "./components/Treemap.svelte";
         <main class="page page-dashboard">
           <div class="page-head">
             <p class="subtitle">
-              Host filesystems mounted read-only, with the newest snapshot for each. Scans never
-              modify the files they read.
+              {t("Host filesystems mounted read-only, with the newest snapshot for each. Scans never modify the files they read.")}
             </p>
           </div>
 
@@ -1194,7 +1193,7 @@ import Treemap from "./components/Treemap.svelte";
         <main class="page page-solo">
           <div class="page-head">
             <p class="subtitle">
-              Container, image, volume and mount footprint. Every call is read-only.
+              {t("Container, image, volume and mount footprint. Every call is read-only.")}
             </p>
             <span class="pill">{t("read-only")}</span>
           </div>
@@ -1250,7 +1249,7 @@ import Treemap from "./components/Treemap.svelte";
         <main class="page page-solo">
           <div class="page-head">
             <p class="subtitle">
-              Files that repeat within the current scope, and the space they waste.
+              {t("Files that repeat within the current scope, and the space they waste.")}
             </p>
             <span class="pill">{viewSummary}</span>
           </div>

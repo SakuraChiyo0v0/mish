@@ -121,8 +121,8 @@
       <button type="submit" class="add" disabled={busy}>{busy ? "Adding…" : "Add"}</button>
     </div>
     <p class="help">
-      Cron format: minute hour day-of-month month day-of-week (5 fields). Example:
-      <code>0 3 * * *</code> = daily at 03:00.
+      {t("Cron format: minute hour day-of-month month day-of-week (5 fields). Example:")}
+      <code>0 3 * * *</code> {t("= daily at 03:00.")}
     </p>
     {#if formError}
       <p class="state err" role="alert">

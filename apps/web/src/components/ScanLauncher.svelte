@@ -79,8 +79,7 @@
 
 <section class="launcher">
   <p class="hint">
-    The host filesystem is mounted read-only at <code>{hostRoot}</code>. Pick a drive or mount, or
-    type one or more paths (one per line, or comma-separated). Scans are read-only.
+    {t("The host filesystem is mounted read-only at {path}. Pick a drive or mount, or type one or more paths (one per line, or comma-separated). Scans are read-only.", { path: hostRoot })}
   </p>
 
   {#if orderedMounts.length > 0}
@@ -145,7 +144,7 @@
 
     <label class="cross">
       <input type="checkbox" bind:checked={crossFs} disabled={busy} />
-      <span>Include other mounted filesystems (otherwise it stops at mount boundaries)</span>
+      <span>{t("Include other mounted filesystems (otherwise it stops at mount boundaries)")}</span>
     </label>
 
     <div class="field">

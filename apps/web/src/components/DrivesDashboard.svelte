@@ -224,10 +224,9 @@
           <span>{t("Reading host filesystems…")}</span>
         </span>
       {:else if drives.length === 0}
-        No host filesystem is visible at <code>{hostRoot}</code>. Mount a drive read-only there
-        and reload.
+        {t("No host filesystem is visible at {path}. Mount a drive read-only there and reload.", { path: hostRoot })}
       {:else}
-        {drives.length} filesystems mounted read-only under <code>{hostRoot}</code>
+        {t("{count} filesystems mounted read-only under {path}", { count: drives.length, path: hostRoot })}
       {/if}
     </p>
     <button type="button" class="action" disabled={loading} onclick={onrefresh}>{t("Refresh")}</button>

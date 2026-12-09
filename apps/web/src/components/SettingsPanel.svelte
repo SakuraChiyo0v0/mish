@@ -326,7 +326,7 @@
           onclick={exportSelected}
         >
           <Icon name="download" size={13} />
-          Export CSV
+          {t("Export CSV")}
         </button>
         <button
           type="button"
@@ -343,7 +343,7 @@
           onclick={() => (confirm = "gc")}
         >
           <Icon name="refresh" size={13} />
-          GC · keep 3
+          {t("GC · keep 3")}
         </button>
       </div>
 
@@ -472,7 +472,7 @@
     }}
   >
     <p class="confirm-text">
-      Delete every snapshot except the 3 most recent? Scanned files are never touched.
+      {t("Delete every snapshot except the 3 most recent? Scanned files are never touched.")}
     </p>
     <div class="modal-actions">
       <button type="button" class="action" disabled={busy} onclick={() => (confirm = null)}>{t("Cancel")}</button>

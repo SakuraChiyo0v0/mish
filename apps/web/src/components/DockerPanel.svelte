@@ -163,8 +163,7 @@
   <section class="block">
     <h3>{t("Locate a path or id")}</h3>
     <p class="muted small">
-      Paste a host path or an id fragment (e.g. an overlay layer id) to find the container/stack
-      that owns it.
+      {t("Paste a host path or an id fragment (e.g. an overlay layer id) to find the container/stack that owns it.")}
     </p>
     <form
       class="locate"
@@ -228,7 +227,7 @@
               onclick={() => (view = "cards")}
               aria-pressed={view === "cards"}
             >
-              Cards
+              {t("Cards")}
             </button>
             <button
               type="button"
@@ -236,7 +235,7 @@
               onclick={() => (view = "table")}
               aria-pressed={view === "table"}
             >
-              Table
+              {t("Table")}
             </button>
           </div>
           <label class="toolbar-label" for="container-sort">{t("Sort by")}</label>
@@ -309,7 +308,7 @@
                       title={t("Explore overlay upper layer")}
                       onclick={() => void exploreOverlay(scanId, container.id, "upper")}
                     >
-                      Upper
+                      {t("Upper")}
                     </button>
                   {/if}
                   {#if container.overlayLower}
@@ -319,7 +318,7 @@
                       title={t("Explore overlay lower layers")}
                       onclick={() => void exploreOverlay(scanId, container.id, "lower")}
                     >
-                      Lower
+                      {t("Lower")}
                     </button>
                   {/if}
                   {#if container.overlayMerged}
@@ -329,7 +328,7 @@
                       title={t("Explore merged overlay")}
                       onclick={() => void exploreOverlay(scanId, container.id, "merged")}
                     >
-                      Merged
+                      {t("Merged")}
                     </button>
                   {/if}
                 </p>
@@ -394,7 +393,7 @@
                           title={t("Explore overlay upper layer")}
                           onclick={() => void exploreOverlay(scanId, container.id, "upper")}
                         >
-                          Upper
+                          {t("Upper")}
                         </button>
                       {:else}
                         —
@@ -406,7 +405,7 @@
                           title={t("Explore overlay lower layers")}
                           onclick={() => void exploreOverlay(scanId, container.id, "lower")}
                         >
-                          Lower
+                          {t("Lower")}
                         </button>
                       {/if}
                       {#if container.overlayMerged}
@@ -416,7 +415,7 @@
                           title={t("Explore merged overlay")}
                           onclick={() => void exploreOverlay(scanId, container.id, "merged")}
                         >
-                          Merged
+                          {t("Merged")}
                         </button>
                       {/if}
                       {#if !container.overlayUpper && !container.overlayLower && !container.overlayMerged}

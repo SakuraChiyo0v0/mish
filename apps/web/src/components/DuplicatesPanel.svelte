@@ -18,7 +18,7 @@
 
   let { scanId, scope }: Props = $props();
 
-  type Mode = "name+size" | "name+size+mtime";
+  type Mode = "{t("name+size")}" | "{t("name+size+mtime")}";
 
   let mode = $state<Mode>("name+size");
   let groups = $state<DupGroup[]>([]);
