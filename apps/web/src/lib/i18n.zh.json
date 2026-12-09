@@ -349,5 +349,17 @@
   "Garbage collection removed {count} snapshots.": "垃圾回收清理了 {count} 个快照。",
   "Collecting…": "收集数据中…",
   "Floating": "浮动布局",
-  "Classic": "经典布局"
+  "Classic": "经典布局",
+  "Only SVG image reports are supported.": "只支持 SVG 图像报告。",
+  "Report image SVG is empty or too large.": "报告里的 SVG 为空或过大。",
+  "Report image contains unsafe SVG content.": "SVG 包含不安全内容。",
+  "Report image dimensions are too large.": "SVG 尺寸过大。",
+  "Report image is not valid SVG.": "SVG 格式不合法。",
+  "Report image references an external resource.": "SVG 引用了外部资源。",
+  "Report tree has too many nodes.": "报告节点过多。",
+  "Report tree is too deep.": "报告层级过深。",
+  "Report tree node children must be an array.": "节点的 children 必须是数组。",
+  "Report tree node must be an object.": "节点必须是对象。",
+  "The report is larger than 64 MB.": "报告超过 64 MB。",
+  "The report must be a JSON object.": "报告必须是 JSON 对象。"
 }

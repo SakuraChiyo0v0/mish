@@ -1,3 +1,4 @@
+import { te } from "./i18n-errors";
 import type {
   ContainerInfo,
   ContainerOverlayContents,
@@ -82,7 +83,8 @@ export function isUnauthorized(error: unknown): boolean {
 
 /** Human-readable message from an unknown thrown value. */
 export function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  const raw = error instanceof Error ? error.message : String(error);
+  return te(raw);
 }
 
 /** Docs link attached by the server, when there is one. */
