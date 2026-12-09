@@ -18,7 +18,7 @@
 
   let { scanId, scope }: Props = $props();
 
-  type Mode = "{t("name+size")}" | "{t("name+size+mtime")}";
+  type Mode = "name+size" | "name+size+mtime";
 
   let mode = $state<Mode>("name+size");
   let groups = $state<DupGroup[]>([]);
@@ -76,14 +76,14 @@
         class:active={mode === "name+size"}
         onclick={() => (mode = "name+size")}
       >
-        name+size
+        {t("name+size")}
       </button>
       <button
         type="button"
         class:active={mode === "name+size+mtime"}
         onclick={() => (mode = "name+size+mtime")}
       >
-        name+size+mtime
+        {t("name+size+mtime")}
       </button>
     </div>
     {#if loading && groups.length > 0}
