@@ -44,7 +44,7 @@
             <span class="tick"><Icon name="check" size={13} /></span>
           {/if}
         </span>
-        <span class="desc">{entry.description}</span>
+        <span class="desc">{t(entry.description)}</span>
       </span>
     </button>
   {/each}

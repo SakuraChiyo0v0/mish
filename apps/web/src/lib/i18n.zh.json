@@ -334,5 +334,20 @@
   "Language": "语言",
   "Interface language": "界面语言",
   "English interface": "英文界面",
-  "Chinese interface": "中文界面"
+  "Chinese interface": "中文界面",
+  "Views": "视图",
+  "Metric": "指标",
+  "Selected": "已选择",
+  "contains…": "包含…",
+  "log": "日志",
+  "Searching": "搜索中",
+  "Reports": "报告",
+  "+ New scan": "+ 新建扫描",
+  "in the header.": "（在顶部栏）",
+  "Exported {path} as CSV": "已把 {path} 导出为 CSV",
+  "Deleted {count} snapshots.": "已删除 {count} 个快照。",
+  "Garbage collection removed {count} snapshots.": "垃圾回收清理了 {count} 个快照。",
+  "Collecting…": "收集数据中…",
+  "Floating": "浮动布局",
+  "Classic": "经典布局"
 }

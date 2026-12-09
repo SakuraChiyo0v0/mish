@@ -224,7 +224,7 @@
   </button>
 
   {#if open}
-    <div class="menu" role="menu" aria-label="Reports">
+    <div class="menu" role="menu" aria-label={t("Reports")}>
       <p class="menu-title">{t("Export report")}</p>
       <button
         type="button"

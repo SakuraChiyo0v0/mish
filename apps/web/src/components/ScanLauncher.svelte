@@ -113,7 +113,7 @@
                   <span class="sys-badge">{t("System mount point")}</span>
                 {/if}
                 {#if picked}
-                  <span class="picked" aria-label="Selected">
+                  <span class="picked" aria-label={t("Selected")}>
                     <Icon name="check" size={13} />
                   </span>
                 {/if}

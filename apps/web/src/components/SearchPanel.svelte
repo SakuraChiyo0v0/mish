@@ -74,7 +74,7 @@
   <form onsubmit={submit}>
     <label>
       <span>{t("Name")}</span>
-      <input type="text" bind:value={q} placeholder="contains…" />
+      <input type="text" bind:value={q} placeholder={t("contains…")} />
     </label>
     <label>
       <span>{t("Extension")}</span>
@@ -109,7 +109,7 @@
       {/if}
     </p>
   {:else if loading}
-    <p class="state" role="status" aria-label="Searching">
+    <p class="state" role="status" aria-label={t("Searching")}>
       <Spinner size={16} label="Searching" />
       <span>{t("Searching…")}</span>
     </p>

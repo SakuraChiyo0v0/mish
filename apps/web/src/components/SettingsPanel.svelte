@@ -72,7 +72,7 @@
     error = null;
     try {
       await downloadExport(scan.id, "csv");
-      notice = `Exported ${scanRootLabel(scan, drives)} as CSV`;
+      notice = t("Exported {path} as CSV", { path: scanRootLabel(scan, drives) });
     } catch (cause) {
       error = cause;
     }
@@ -95,7 +95,7 @@
       for (const scan of targets) await deleteScan(scan.id);
       checked = new Set<string>();
       await onchanged();
-      notice = `Deleted ${targets.length} snapshot${targets.length === 1 ? "" : "s"}.`;
+      notice = t("Deleted {count} snapshots.", { count: targets.length });
     } catch (cause) {
       error = cause;
     } finally {
@@ -113,9 +113,7 @@
       const result = await runGc(3);
       checked = new Set<string>();
       await onchanged();
-      notice = `Garbage collection removed ${result.removed.length} snapshot${
-        result.removed.length === 1 ? "" : "s"
-      }.`;
+      notice = t("Garbage collection removed {count} snapshots.", { count: result.removed.length });
     } catch (cause) {
       error = cause;
     } finally {
@@ -252,8 +250,8 @@
               <Icon name={entry.id === "floating" ? "layers" : "grid"} size={14} />
             </span>
             <span class="layout-choice-main">
-              <span class="layout-choice-name">{entry.name}</span>
-              <span class="layout-choice-desc">{entry.description}</span>
+              <span class="layout-choice-name">{t(entry.name)}</span>
+              <span class="layout-choice-desc">{t(entry.description)}</span>
             </span>
             {#if entry.id === layout}
               <span class="layout-tick"><Icon name="check" size={13} /></span>
@@ -364,7 +362,7 @@
       {#if scans.length === 0}
         <div class="empty">
           <Icon name="scan" size={26} />
-          <p>{t("No snapshots yet. Start one with")}<strong>+ New scan</strong> in the header.</p>
+          <p>{t("No snapshots yet. Start one with")}<strong>{t("+ New scan")}</strong> {t("in the header.")}</p>
         </div>
       {:else}
         <div class="table-wrap">
@@ -480,7 +478,7 @@
       <button type="button" class="action" disabled={busy} onclick={() => (confirm = null)}>{t("Cancel")}</button>
       <button type="button" class="action danger" disabled={busy} onclick={() => void collectGarbage()}>
         <Icon name="refresh" size={13} />
-        {busy ? "Collecting…" : "Run GC"}
+        {busy ? t("Collecting…") : t("Run GC")}
       </button>
     </div>
   </Modal>

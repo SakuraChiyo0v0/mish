@@ -41,7 +41,7 @@
 </script>
 
 <div class="bars">
-  <div class="metric-toggle" role="group" aria-label="Metric">
+  <div class="metric-toggle" role="group" aria-label={t("Metric")}>
     <button type="button" class:active={metric === "alloc"} onclick={() => (metric = "alloc")}>{t("Allocated")}</button>
     <button type="button" class:active={metric === "apparent"} onclick={() => (metric = "apparent")}>{t("Apparent")}</button>
   </div>
