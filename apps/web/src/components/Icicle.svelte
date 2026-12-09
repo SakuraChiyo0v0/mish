@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { HierarchyNode } from "@mish/api-types";
 
   import { colorForKey } from "../lib/color.js";
@@ -27,7 +28,7 @@
   });
 </script>
 
-<div class="icicle" role="group" aria-label="Icicle chart of disk usage">
+<div class="icicle" role="group" aria-label={t("Icicle chart of disk usage")}>
   {#each rows as row, depth (depth)}
     <div class="row" style="height: {100 / Math.max(rows.length, 1)}%">
       {#each row as rect (rect.node.id)}

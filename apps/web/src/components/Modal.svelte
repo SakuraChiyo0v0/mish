@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { Snippet } from "svelte";
 
   import Icon from "./Icon.svelte";
@@ -58,7 +59,7 @@
           <p>{subtitle}</p>
         {/if}
       </div>
-      <button type="button" class="close" onclick={onclose} aria-label="Close dialog">
+      <button type="button" class="close" onclick={onclose} aria-label={t("Close dialog")}>
         <Icon name="x-circle" size={18} />
       </button>
     </header>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { DriveInfo, HealthResponse, ScanSummary } from "@mish/api-types";
 
   import { deleteScan, downloadExport, errorDocs, errorMessage, runGc } from "../lib/api.js";
@@ -137,16 +138,16 @@
 
 <div class="settings">
   <div class="settings-head">
-    <p>Runtime status and snapshot management.</p>
+    <p>{t("Runtime status and snapshot management.")}</p>
   </div>
 
   <section class="panel">
     <div class="panel-head">
       <div class="title">
         <Icon name="plug" size={15} />
-        <h2>Runtime</h2>
+        <h2>{t("Runtime")}</h2>
       </div>
-      <span class="muted">status</span>
+      <span class="muted">{t("status")}</span>
     </div>
     <div class="connection-grid">
       <article
@@ -156,7 +157,7 @@
       >
         <div class="status-head">
           <Icon name="plug" size={16} />
-          <span>API server</span>
+          <span>{t("API server")}</span>
           <span
             class="badge"
             class:ok={Boolean(health && !healthError)}
@@ -175,7 +176,7 @@
           {#if healthError}
             {errorMessage(healthError)}
             {#if errorDocs(healthError)}
-              <a class="error-fix" href={errorDocs(healthError)} target="_blank" rel="noreferrer">How to fix</a>
+              <a class="error-fix" href={errorDocs(healthError)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
             {/if}
           {:else if health}
             protocol v{health.protocol} · uptime {formatUptime(health.uptimeS)}
@@ -192,7 +193,7 @@
       >
         <div class="status-head">
           <Icon name="server" size={16} />
-          <span>Scan core</span>
+          <span>{t("Scan core")}</span>
           <span
             class="badge"
             class:ok={Boolean(health?.core.connected)}
@@ -217,10 +218,10 @@
       <article class="status-card">
         <div class="status-head">
           <Icon name="shield" size={16} />
-          <span>Access</span>
-          <span class="badge muted">read-only</span>
+          <span>{t("Access")}</span>
+          <span class="badge muted">{t("read-only")}</span>
         </div>
-        <p class="status-detail">No telemetry · snapshots stay on this host.</p>
+        <p class="status-detail">{t("No telemetry · snapshots stay on this host.")}</p>
       </article>
     </div>
   </section>
@@ -229,14 +230,14 @@
     <div class="panel-head">
       <div class="title">
         <Icon name="palette" size={15} />
-        <h2>Appearance</h2>
+        <h2>{t("Appearance")}</h2>
       </div>
-      <span class="muted">stored in this browser</span>
+      <span class="muted">{t("stored in this browser")}</span>
     </div>
     <ThemeGrid {theme} onselect={ontheme} />
     <div class="layout-picker">
-      <span class="layout-label">Layout</span>
-      <div class="layout-options" role="group" aria-label="Layout">
+      <span class="layout-label">{t("Layout")}</span>
+      <div class="layout-options" role="group" aria-label={t("Layout")}>
         {#each LAYOUTS as entry (entry.id)}
           <button
             type="button"
@@ -265,7 +266,7 @@
     <div class="panel-head">
       <div class="title">
         <Icon name="hard-drive" size={15} />
-        <h2>Scan management</h2>
+        <h2>{t("Scan management")}</h2>
       </div>
       <span class="muted">{scans.length} snapshot{scans.length === 1 ? "" : "s"}</span>
     </div>
@@ -279,7 +280,7 @@
             disabled={scans.length === 0 || busy}
             onchange={toggleAll}
           />
-          <span>Select all</span>
+          <span>{t("Select all")}</span>
         </label>
         <span class="selected-count">
           {selectedScans.length} selected
@@ -289,7 +290,7 @@
           type="button"
           class="action"
           disabled={selectedScans.length !== 1 || selectedScans[0]?.state !== "completed" || busy}
-          title="Select exactly one completed snapshot to export it as CSV"
+          title={t("Select exactly one completed snapshot to export it as CSV")}
           onclick={exportSelected}
         >
           <Icon name="download" size={13} />
@@ -301,14 +302,12 @@
           disabled={selectedScans.length === 0 || busy}
           onclick={() => (confirm = "delete")}
         >
-          <Icon name="trash" size={13} />
-          Delete
-        </button>
+          <Icon name="trash" size={13} />{t("Delete")}</button>
         <button
           type="button"
           class="action"
           disabled={scans.length <= 3 || busy}
-          title="Delete all but the 3 most recent snapshots"
+          title={t("Delete all but the 3 most recent snapshots")}
           onclick={() => (confirm = "gc")}
         >
           <Icon name="refresh" size={13} />
@@ -323,7 +322,7 @@
         <p class="error" role="alert">
         {errorMessage(error)}
         {#if errorDocs(error)}
-          <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+          <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
         {/if}
       </p>
       {/if}
@@ -331,20 +330,20 @@
       {#if scans.length === 0}
         <div class="empty">
           <Icon name="scan" size={26} />
-          <p>No snapshots yet. Start one with <strong>+ New scan</strong> in the header.</p>
+          <p>{t("No snapshots yet. Start one with")}<strong>+ New scan</strong> in the header.</p>
         </div>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th class="pick"><span class="sr-only">Select</span></th>
-                <th>Root</th>
-                <th>State</th>
-                <th>Time</th>
-                <th class="num">Size</th>
-                <th class="num">Items</th>
-                <th><span class="sr-only">Actions</span></th>
+                <th class="pick"><span class="sr-only">{t("Select")}</span></th>
+                <th>{t("Root")}</th>
+                <th>{t("State")}</th>
+                <th>{t("Time")}</th>
+                <th class="num">{t("Size")}</th>
+                <th class="num">{t("Items")}</th>
+                <th><span class="sr-only">{t("Actions")}</span></th>
               </tr>
             </thead>
             <tbody>
@@ -381,14 +380,12 @@
                         class="action small"
                         disabled={scan.state !== "completed"}
                         onclick={() => void onopen(scan.id)}
-                      >
-                        Open
-                      </button>
+                      >{t("Open")}</button>
                       {#if scan.state === "completed"}
                         <button
                           type="button"
                           class="action small"
-                          title="Export as CSV"
+                          title={t("Export as CSV")}
                           aria-label="Export {scanRootLabel(scan, drives)} as CSV"
                           onclick={() => void exportScan(scan)}
                         >
@@ -414,7 +411,7 @@
 
 {#if confirm === "delete"}
   <Modal
-    title="Delete snapshots"
+    title={t("Delete snapshots")}
     subtitle="Scanned files are never touched."
     onclose={() => {
       if (!busy) confirm = null;
@@ -425,9 +422,7 @@
       manifests are removed from the data directory.
     </p>
     <div class="modal-actions">
-      <button type="button" class="action" disabled={busy} onclick={() => (confirm = null)}>
-        Cancel
-      </button>
+      <button type="button" class="action" disabled={busy} onclick={() => (confirm = null)}>{t("Cancel")}</button>
       <button type="button" class="action danger" disabled={busy} onclick={() => void removeSelected()}>
         <Icon name="trash" size={13} />
         {busy ? "Deleting…" : "Delete"}
@@ -438,7 +433,7 @@
 
 {#if confirm === "gc"}
   <Modal
-    title="Garbage collection"
+    title={t("Garbage collection")}
     subtitle="Keep the 3 most recent snapshots."
     onclose={() => {
       if (!busy) confirm = null;
@@ -448,9 +443,7 @@
       Delete every snapshot except the 3 most recent? Scanned files are never touched.
     </p>
     <div class="modal-actions">
-      <button type="button" class="action" disabled={busy} onclick={() => (confirm = null)}>
-        Cancel
-      </button>
+      <button type="button" class="action" disabled={busy} onclick={() => (confirm = null)}>{t("Cancel")}</button>
       <button type="button" class="action danger" disabled={busy} onclick={() => void collectGarbage()}>
         <Icon name="refresh" size={13} />
         {busy ? "Collecting…" : "Run GC"}

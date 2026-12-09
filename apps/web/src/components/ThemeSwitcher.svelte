@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { onMount } from "svelte";
 
   import { LAYOUTS, type LayoutId } from "../lib/shell-layout.js";
@@ -54,7 +55,7 @@
     class:open
     aria-haspopup="dialog"
     aria-expanded={open}
-    title="Theme and layout"
+    title={t("Theme and layout")}
     onclick={() => (open = !open)}
   >
     <Icon name="palette" size={15} />
@@ -63,10 +64,10 @@
   </button>
 
   {#if open}
-    <div class="menu" role="dialog" aria-label="Theme and layout">
+    <div class="menu" role="dialog" aria-label={t("Theme and layout")}>
       <div class="section">
-        <span class="section-label">Theme</span>
-        <ul class="options" role="listbox" aria-label="Colour theme">
+        <span class="section-label">{t("Theme")}</span>
+        <ul class="options" role="listbox" aria-label={t("Colour theme")}>
           {#each THEMES as entry (entry.id)}
             <li role="presentation">
               <button
@@ -97,8 +98,8 @@
       </div>
 
       <div class="section">
-        <span class="section-label">Layout</span>
-        <div class="options" role="group" aria-label="Layout">
+        <span class="section-label">{t("Layout")}</span>
+        <div class="options" role="group" aria-label={t("Layout")}>
           {#each LAYOUTS as entry (entry.id)}
             <button
               type="button"

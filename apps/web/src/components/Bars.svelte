@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { NodeRecord } from "@mish/api-types";
 
   import { colorForExtension, colorForKey, extensionOf } from "../lib/color.js";
@@ -41,12 +42,8 @@
 
 <div class="bars">
   <div class="metric-toggle" role="group" aria-label="Metric">
-    <button type="button" class:active={metric === "alloc"} onclick={() => (metric = "alloc")}>
-      Allocated
-    </button>
-    <button type="button" class:active={metric === "apparent"} onclick={() => (metric = "apparent")}>
-      Apparent
-    </button>
+    <button type="button" class:active={metric === "alloc"} onclick={() => (metric = "alloc")}>{t("Allocated")}</button>
+    <button type="button" class:active={metric === "apparent"} onclick={() => (metric = "apparent")}>{t("Apparent")}</button>
   </div>
   <ol class="list">
     {#each rows as row (row.node.id)}

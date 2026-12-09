@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { onDestroy } from "svelte";
 
   import type { NodeRecord } from "@mish/api-types";
@@ -69,7 +70,7 @@
 
 <div class="duplicates">
   <div class="toolbar">
-    <div class="toggle" role="group" aria-label="Duplicate match mode">
+    <div class="toggle" role="group" aria-label={t("Duplicate match mode")}>
       <button
         type="button"
         class:active={mode === "name+size"}
@@ -86,9 +87,9 @@
       </button>
     </div>
     {#if loading && groups.length > 0}
-      <span class="busy" role="status" aria-label="Scanning for duplicates">
-        <Spinner size={12} label="Scanning for duplicates" />
-        <span>Scanning…</span>
+      <span class="busy" role="status" aria-label={t("Scanning for duplicates")}>
+        <Spinner size={12} label={t("Scanning for duplicates")} />
+        <span>{t("Scanning…")}</span>
       </span>
     {/if}
     <span class="muted summary">
@@ -97,19 +98,19 @@
   </div>
 
   {#if loading && groups.length === 0}
-    <p class="state" role="status" aria-label="Scanning for duplicates">
-      <Spinner size={16} label="Scanning for duplicates" />
-      <span>Scanning for duplicates…</span>
+    <p class="state" role="status" aria-label={t("Scanning for duplicates")}>
+      <Spinner size={16} label={t("Scanning for duplicates")} />
+      <span>{t("Scanning for duplicates…")}</span>
     </p>
   {:else if error}
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
   {:else if groups.length === 0}
-    <p class="state">No duplicate files found in this scope.</p>
+    <p class="state">{t("No duplicate files found in this scope.")}</p>
   {:else}
     <ul class="groups">
       {#each groups as group, index (index)}

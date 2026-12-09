@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { onMount } from "svelte";
 
   import type { ScanProgress } from "@mish/api-types";
@@ -48,12 +49,12 @@
 </script>
 
 {#if active.length > 0}
-  <aside class="toasts" aria-live="polite" aria-label="Running scans">
+  <aside class="toasts" aria-live="polite" aria-label={t("Running scans")}>
     {#each active as scan (scan.scanId)}
       <div class="toast">
         <div class="row">
           <span class="dot"></span>
-          <strong>Scanning</strong>
+          <strong>{t("Scanning")}</strong>
           <span class="state">{scan.state}</span>
         </div>
         <div class="path" title={scan.currentPath ?? ""}>{scan.currentPath ?? "starting…"}</div>

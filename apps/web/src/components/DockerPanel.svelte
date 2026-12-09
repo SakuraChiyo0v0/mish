@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type {
     ContainerInfo,
     DockerStats,
@@ -160,7 +161,7 @@
 
 <div class="docker">
   <section class="block">
-    <h3>Locate a path or id</h3>
+    <h3>{t("Locate a path or id")}</h3>
     <p class="muted small">
       Paste a host path or an id fragment (e.g. an overlay layer id) to find the container/stack
       that owns it.
@@ -176,7 +177,7 @@
         type="text"
         bind:value={locateQuery}
         placeholder="ff50410b4133… or /mnt/…"
-        aria-label="Path or id"
+        aria-label={t("Path or id")}
       />
       <button type="submit" disabled={locating}>{locating ? "…" : "Locate"}</button>
     </form>
@@ -196,9 +197,9 @@
   </section>
 
   {#if loading && !isEmpty}
-    <p class="busy" role="status" aria-label="Refreshing Docker">
-      <Spinner size={12} label="Refreshing Docker" />
-      <span>Refreshing Docker…</span>
+    <p class="busy" role="status" aria-label={t("Refreshing Docker")}>
+      <Spinner size={12} label={t("Refreshing Docker")} />
+      <span>{t("Refreshing Docker…")}</span>
     </p>
   {/if}
 
@@ -206,20 +207,20 @@
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
   {:else if loading && isEmpty}
-    <p class="state" role="status" aria-label="Loading Docker">
-      <Spinner size={16} label="Loading Docker" />
-      <span>Loading Docker…</span>
+    <p class="state" role="status" aria-label={t("Loading Docker")}>
+      <Spinner size={16} label={t("Loading Docker")} />
+      <span>{t("Loading Docker…")}</span>
     </p>
   {:else}
     <section class="block">
       <div class="container-controls">
-        <h3>Containers <span class="muted">{containers.length}</span></h3>
+        <h3>{t("Containers")}<span class="muted">{containers.length}</span></h3>
         <div class="container-toolbar">
-          <span class="toolbar-label" id="view-label">View</span>
+          <span class="toolbar-label" id="view-label">{t("View")}</span>
           <div class="toggle-group" role="group" aria-labelledby="view-label">
             <button
               type="button"
@@ -238,24 +239,24 @@
               Table
             </button>
           </div>
-          <label class="toolbar-label" for="container-sort">Sort by</label>
+          <label class="toolbar-label" for="container-sort">{t("Sort by")}</label>
           <select id="container-sort" bind:value={sortBy}>
-            <option value="size">Size</option>
-            <option value="created">Date created</option>
-            <option value="state">Running state</option>
+            <option value="size">{t("Size")}</option>
+            <option value="created">{t("Date created")}</option>
+            <option value="state">{t("Running state")}</option>
           </select>
           <button
             type="button"
             class:desc={sortDir === "desc"}
             onclick={() => (sortDir = sortDir === "desc" ? "asc" : "desc")}
-            aria-label="Toggle sort direction"
+            aria-label={t("Toggle sort direction")}
           >
             {sortDir === "desc" ? "▾" : "▴"}
           </button>
         </div>
       </div>
       {#if containers.length === 0}
-        <p class="muted small">No containers found. Docker may be unavailable.</p>
+        <p class="muted small">{t("No containers found. Docker may be unavailable.")}</p>
       {:else if view === "cards"}
         <div class="cards">
           {#each sortedContainers as container (container.id)}
@@ -276,11 +277,11 @@
                 </p>
               {/if}
               <dl>
-                <div><dt>RW</dt><dd>{formatBytes(container.sizeRw ?? 0)}</dd></div>
-                <div><dt>RootFS</dt><dd>{formatBytes(container.sizeRootFs ?? 0)}</dd></div>
-                <div><dt>Mounts</dt><dd>{container.mounts.length}</dd></div>
+                <div><dt>{t("RW")}</dt><dd>{formatBytes(container.sizeRw ?? 0)}</dd></div>
+                <div><dt>{t("RootFS")}</dt><dd>{formatBytes(container.sizeRootFs ?? 0)}</dd></div>
+                <div><dt>{t("Mounts")}</dt><dd>{container.mounts.length}</dd></div>
                 {#if container.created !== undefined}
-                  <div><dt>Created</dt><dd>{formatAgo(container.created / 1e6)}</dd></div>
+                  <div><dt>{t("Created")}</dt><dd>{formatAgo(container.created / 1e6)}</dd></div>
                 {/if}
               </dl>
               {#if sample}
@@ -305,7 +306,7 @@
                     <button
                       type="button"
                       class="node-link"
-                      title="Explore overlay upper layer"
+                      title={t("Explore overlay upper layer")}
                       onclick={() => void exploreOverlay(scanId, container.id, "upper")}
                     >
                       Upper
@@ -315,7 +316,7 @@
                     <button
                       type="button"
                       class="node-link"
-                      title="Explore overlay lower layers"
+                      title={t("Explore overlay lower layers")}
                       onclick={() => void exploreOverlay(scanId, container.id, "lower")}
                     >
                       Lower
@@ -325,7 +326,7 @@
                     <button
                       type="button"
                       class="node-link"
-                      title="Explore merged overlay"
+                      title={t("Explore merged overlay")}
                       onclick={() => void exploreOverlay(scanId, container.id, "merged")}
                     >
                       Merged
@@ -341,16 +342,16 @@
           <table>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>State</th>
-                <th class="ellipsis" title="Image">Image</th>
-                <th class="num">Size RW</th>
-                <th class="num">Created</th>
-                <th class="num">Mounts</th>
-                <th class="num">CPU</th>
-                <th class="num">MEM</th>
+                <th>{t("Name")}</th>
+                <th>{t("State")}</th>
+                <th class="ellipsis" title={t("Image")}>{t("Image")}</th>
+                <th class="num">{t("Size RW")}</th>
+                <th class="num">{t("Created")}</th>
+                <th class="num">{t("Mounts")}</th>
+                <th class="num">{t("CPU")}</th>
+                <th class="num">{t("MEM")}</th>
                 {#if scanId}
-                  <th class="num">Overlay</th>
+                  <th class="num">{t("Overlay")}</th>
                 {/if}
               </tr>
             </thead>
@@ -390,7 +391,7 @@
                         <button
                           type="button"
                           class="node-link"
-                          title="Explore overlay upper layer"
+                          title={t("Explore overlay upper layer")}
                           onclick={() => void exploreOverlay(scanId, container.id, "upper")}
                         >
                           Upper
@@ -402,7 +403,7 @@
                         <button
                           type="button"
                           class="node-link"
-                          title="Explore overlay lower layers"
+                          title={t("Explore overlay lower layers")}
                           onclick={() => void exploreOverlay(scanId, container.id, "lower")}
                         >
                           Lower
@@ -412,7 +413,7 @@
                         <button
                           type="button"
                           class="node-link"
-                          title="Explore merged overlay"
+                          title={t("Explore merged overlay")}
                           onclick={() => void exploreOverlay(scanId, container.id, "merged")}
                         >
                           Merged
@@ -432,18 +433,18 @@
     </section>
 
     <section class="block">
-      <h3>Images <span class="muted">{images.length}</span></h3>
+      <h3>{t("Images")}<span class="muted">{images.length}</span></h3>
       {#if images.length === 0}
-        <p class="muted small">No images reported.</p>
+        <p class="muted small">{t("No images reported.")}</p>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Repository</th>
-                <th class="num">Size</th>
-                <th class="num">Shared</th>
-                <th class="num">Containers</th>
+                <th>{t("Repository")}</th>
+                <th class="num">{t("Size")}</th>
+                <th class="num">{t("Shared")}</th>
+                <th class="num">{t("Containers")}</th>
               </tr>
             </thead>
             <tbody>
@@ -462,18 +463,18 @@
     </section>
 
     <section class="block">
-      <h3>Volumes <span class="muted">{volumes.length}</span></h3>
+      <h3>{t("Volumes")}<span class="muted">{volumes.length}</span></h3>
       {#if volumes.length === 0}
-        <p class="muted small">No volumes reported.</p>
+        <p class="muted small">{t("No volumes reported.")}</p>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Driver</th>
-                <th class="num">Size</th>
-                <th class="num">Refs</th>
+                <th>{t("Name")}</th>
+                <th>{t("Driver")}</th>
+                <th class="num">{t("Size")}</th>
+                <th class="num">{t("Refs")}</th>
               </tr>
             </thead>
             <tbody>
@@ -492,20 +493,20 @@
     </section>
 
     <section class="block">
-      <h3>Mounts <span class="muted">{allMounts.length}</span></h3>
+      <h3>{t("Mounts")}<span class="muted">{allMounts.length}</span></h3>
       {#if allMounts.length === 0}
-        <p class="muted small">No mounts reported.</p>
+        <p class="muted small">{t("No mounts reported.")}</p>
       {:else}
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Container</th>
-                <th>Kind</th>
-                <th>Source → Destination</th>
-                <th>Mode</th>
-                <th class="num">Node</th>
-                <th class="num">Size</th>
+                <th>{t("Container")}</th>
+                <th>{t("Kind")}</th>
+                <th>{t("Source → Destination")}</th>
+                <th>{t("Mode")}</th>
+                <th class="num">{t("Node")}</th>
+                <th class="num">{t("Size")}</th>
               </tr>
             </thead>
             <tbody>

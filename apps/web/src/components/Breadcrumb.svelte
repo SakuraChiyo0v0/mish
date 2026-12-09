@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { breadcrumbItems, type Crumb } from "../lib/breadcrumb.js";
 
   interface Props {
@@ -11,7 +12,7 @@
   const items = $derived(breadcrumbItems(path));
 </script>
 
-<nav aria-label="Breadcrumb">
+<nav aria-label={t("Breadcrumb")}>
   {#each items as item (item.kind === "gap" ? "gap" : item.crumb.id)}
     {#if item.kind === "gap"}
       <span class="sep" aria-hidden="true">/</span>

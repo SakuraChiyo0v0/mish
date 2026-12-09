@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { onMount } from "svelte";
 
   import type { Schedule } from "../lib/api.js";
@@ -94,7 +95,7 @@
   <form class="form" onsubmit={handleAdd}>
     <div class="fields">
       <label class="field">
-        <span class="label">Roots</span>
+        <span class="label">{t("Roots")}</span>
         <input
           type="text"
           bind:value={rootsInput}
@@ -104,7 +105,7 @@
         />
       </label>
       <label class="field">
-        <span class="label">Cron</span>
+        <span class="label">{t("Cron")}</span>
         <input
           type="text"
           bind:value={cronInput}
@@ -115,7 +116,7 @@
       </label>
       <label class="check">
         <input type="checkbox" bind:checked={enabledInput} />
-        <span>Enabled</span>
+        <span>{t("Enabled")}</span>
       </label>
       <button type="submit" class="add" disabled={busy}>{busy ? "Adding…" : "Add"}</button>
     </div>
@@ -127,33 +128,33 @@
       <p class="state err" role="alert">
         {errorMessage(formError)}
         {#if errorDocs(formError)}
-          <a class="error-fix" href={errorDocs(formError)} target="_blank" rel="noreferrer">How to fix</a>
+          <a class="error-fix" href={errorDocs(formError)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
         {/if}
       </p>
     {/if}
   </form>
 
   {#if loading && schedules.length > 0}
-    <p class="busy" role="status" aria-label="Refreshing schedules">
-      <Spinner size={12} label="Refreshing schedules" />
-      <span>Refreshing schedules…</span>
+    <p class="busy" role="status" aria-label={t("Refreshing schedules")}>
+      <Spinner size={12} label={t("Refreshing schedules")} />
+      <span>{t("Refreshing schedules…")}</span>
     </p>
   {/if}
 
   {#if loading && schedules.length === 0}
-    <p class="state" role="status" aria-label="Loading schedules">
-      <Spinner size={16} label="Loading schedules" />
-      <span>Loading schedules…</span>
+    <p class="state" role="status" aria-label={t("Loading schedules")}>
+      <Spinner size={16} label={t("Loading schedules")} />
+      <span>{t("Loading schedules…")}</span>
     </p>
   {:else if error}
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
   {:else if schedules.length === 0}
-    <p class="state">No schedules configured.</p>
+    <p class="state">{t("No schedules configured.")}</p>
   {:else}
     <ul class="list">
       {#each schedules as schedule (schedule.id)}
@@ -172,9 +173,7 @@
             class="delete"
             disabled={busy}
             onclick={() => void handleDelete(schedule.id)}
-          >
-            Delete
-          </button>
+          >{t("Delete")}</button>
         </li>
       {/each}
     </ul>

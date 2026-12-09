@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { THEMES, type ThemeId } from "../lib/theme.js";
 
   import Icon from "./Icon.svelte";
@@ -11,7 +12,7 @@
   let { theme, onselect }: Props = $props();
 </script>
 
-<div class="grid" role="group" aria-label="Colour theme">
+<div class="grid" role="group" aria-label={t("Colour theme")}>
   {#each THEMES as entry (entry.id)}
     <button
       type="button"

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { HierarchyNode } from "@mish/api-types";
 
   import { colorForKey } from "../lib/color.js";
@@ -50,7 +51,7 @@
 </script>
 
 <div class="sunburst" bind:this={container}>
-  <svg viewBox="0 0 {SIZE} {SIZE}" role="group" aria-label="Sunburst chart of disk usage">
+  <svg viewBox="0 0 {SIZE} {SIZE}" role="group" aria-label={t("Sunburst chart of disk usage")}>
     {#each arcs as arc (arc.node.id)}
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions a11y_no_static_element_interactions a11y_no_noninteractive_tabindex -->
       <path

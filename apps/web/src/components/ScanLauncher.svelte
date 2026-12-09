@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import { onMount } from "svelte";
 
   import type { HostMount } from "@mish/api-types";
@@ -84,7 +85,7 @@
 
   {#if orderedMounts.length > 0}
     <fieldset class="mounts" disabled={busy}>
-      <legend>Drive / mount on the host</legend>
+      <legend>{t("Drive / mount on the host")}</legend>
       <ul class="mount-list">
         {#each orderedMounts as mount (mount.path)}
           {@const system = isSystemMount(mount.path)}
@@ -109,7 +110,7 @@
               </span>
               <span class="mount-side">
                 {#if system}
-                  <span class="sys-badge">System mount point</span>
+                  <span class="sys-badge">{t("System mount point")}</span>
                 {/if}
                 {#if picked}
                   <span class="picked" aria-label="Selected">
@@ -126,7 +127,7 @@
 
   <form onsubmit={submit}>
     <div class="field">
-      <label for="scan-roots">Root paths</label>
+      <label for="scan-roots">{t("Root paths")}</label>
       <div class="path-row">
         <input
           id="scan-roots"
@@ -148,7 +149,7 @@
     </label>
 
     <div class="field">
-      <label for="scan-exclusions">Exclude paths (globs, one per line or comma-separated)</label>
+      <label for="scan-exclusions">{t("Exclude paths (globs, one per line or comma-separated)")}</label>
       <input
         id="scan-exclusions"
         type="text"
@@ -160,9 +161,9 @@
   </form>
 
   {#if busy}
-    <p class="busy" role="status" aria-label="Starting the scan">
-      <Spinner size={12} label="Starting the scan" />
-      <span>Starting the scan…</span>
+    <p class="busy" role="status" aria-label={t("Starting the scan")}>
+      <Spinner size={12} label={t("Starting the scan")} />
+      <span>{t("Starting the scan…")}</span>
     </p>
   {/if}
 
@@ -170,7 +171,7 @@
     <p class="error" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
   {/if}

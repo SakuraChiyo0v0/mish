@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { HistogramBucket } from "@mish/api-types";
 
   import { formatBytes } from "../lib/format.js";
@@ -12,7 +13,7 @@
   const max = $derived(items.reduce((acc, bucket) => Math.max(acc, bucket.size), 0) || 1);
 </script>
 
-<div class="histogram" role="group" aria-label="Size histogram">
+<div class="histogram" role="group" aria-label={t("Size histogram")}>
   {#each items as bucket (bucket.key)}
     <div
       class="col"

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { Tile } from "@mish/api-types";
 
   import { errorDocs, errorMessage, getTree } from "../lib/api.js";
@@ -215,16 +216,16 @@
     class:active={open}
     aria-haspopup="menu"
     aria-expanded={open}
-    title="Export or import a .mish report"
+    title={t("Export or import a .mish report")}
     onclick={toggle}
   >
     <Icon name="download" size={15} />
-    <span class="label">Export</span>
+    <span class="label">{t("Export")}</span>
   </button>
 
   {#if open}
     <div class="menu" role="menu" aria-label="Reports">
-      <p class="menu-title">Export report</p>
+      <p class="menu-title">{t("Export report")}</p>
       <button
         type="button"
         role="menuitem"
@@ -236,7 +237,7 @@
         onclick={() => void exportImage()}
       >
         <Icon name="pie-chart" size={14} />
-        <span class="item-label">Chart image</span>
+        <span class="item-label">{t("Chart image")}</span>
         <span class="ext">.mish</span>
       </button>
       <button
@@ -250,7 +251,7 @@
         onclick={() => void exportMixed()}
       >
         <Icon name="layers" size={14} />
-        <span class="item-label">Mixed report</span>
+        <span class="item-label">{t("Mixed report")}</span>
         <span class="ext">.mish</span>
       </button>
       <button
@@ -264,22 +265,22 @@
         onclick={() => void exportTree()}
       >
         <Icon name="list" size={14} />
-        <span class="item-label">Tree log</span>
+        <span class="item-label">{t("Tree log")}</span>
         <span class="ext">.mish</span>
       </button>
       <div class="separator"></div>
       <button type="button" role="menuitem" class="item" disabled={busy} onclick={pickFile}>
         <Icon name="upload" size={14} />
-        <span class="item-label">Import report…</span>
+        <span class="item-label">{t("Import report…")}</span>
       </button>
       {#if busy}
-        <p class="status" role="status">Working…</p>
+        <p class="status" role="status">{t("Working…")}</p>
       {/if}
       {#if error}
         <p class="status error" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
       {/if}

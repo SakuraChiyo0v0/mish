@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { DiffEntry, DiffResult } from "../lib/api.js";
   import { errorDocs, errorMessage, getDiff } from "../lib/api.js";
   import { formatBytes } from "../lib/format.js";
@@ -97,46 +98,46 @@
 <div class="diff">
   <div class="toolbar">
     <label>
-      <span>Baseline</span>
-      <select bind:value={otherId} aria-label="Baseline scan">
-        <option value="" disabled>Select baseline</option>
+      <span>{t("Baseline")}</span>
+      <select bind:value={otherId} aria-label={t("Baseline scan")}>
+        <option value="" disabled>{t("Select baseline")}</option>
         {#each candidates as scan (scan.id)}
           <option value={scan.id}>{scan.roots.join(", ") || scan.id}</option>
         {/each}
       </select>
     </label>
     {#if loading && result}
-      <span class="busy" role="status" aria-label="Comparing snapshots">
-        <Spinner size={12} label="Comparing snapshots" />
-        <span>Comparing…</span>
+      <span class="busy" role="status" aria-label={t("Comparing snapshots")}>
+        <Spinner size={12} label={t("Comparing snapshots")} />
+        <span>{t("Comparing…")}</span>
       </span>
     {/if}
   </div>
 
   {#if candidates.length === 0}
-    <p class="state">No other completed scans to compare against.</p>
+    <p class="state">{t("No other completed scans to compare against.")}</p>
   {:else if otherId.length === 0}
-    <p class="state">Select a baseline scan to compare.</p>
+    <p class="state">{t("Select a baseline scan to compare.")}</p>
   {:else if loading && !result}
-    <p class="state" role="status" aria-label="Comparing snapshots">
-      <Spinner size={16} label="Comparing snapshots" />
-      <span>Comparing…</span>
+    <p class="state" role="status" aria-label={t("Comparing snapshots")}>
+      <Spinner size={16} label={t("Comparing snapshots")} />
+      <span>{t("Comparing…")}</span>
     </p>
   {:else if error}
     <p class="state err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
   {:else if result}
     <dl class="totals">
       <div>
-        <dt>Before</dt>
+        <dt>{t("Before")}</dt>
         <dd>{formatBytes(result.totals.before)}</dd>
       </div>
       <div>
-        <dt>After</dt>
+        <dt>{t("After")}</dt>
         <dd>{formatBytes(result.totals.after)}</dd>
       </div>
       <div>
@@ -148,11 +149,11 @@
         </dd>
       </div>
       <div>
-        <dt>Added</dt>
+        <dt>{t("Added")}</dt>
         <dd class="pos">+{formatBytes(result.totals.added)}</dd>
       </div>
       <div>
-        <dt>Removed</dt>
+        <dt>{t("Removed")}</dt>
         <dd class="neg">−{formatBytes(result.totals.removed)}</dd>
       </div>
     </dl>
@@ -164,19 +165,19 @@
           <span class="muted">{section.entries.length.toLocaleString()}</span>
         </h3>
         {#if section.entries.length === 0}
-          <p class="muted small">None.</p>
+          <p class="muted small">{t("None.")}</p>
         {:else}
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Path</th>
+                  <th>{t("Path")}</th>
                   {#if section.compare}
-                    <th class="num">Before</th>
-                    <th class="num">After</th>
+                    <th class="num">{t("Before")}</th>
+                    <th class="num">{t("After")}</th>
                     <th class="num">Δ</th>
                   {:else}
-                    <th class="num">Size</th>
+                    <th class="num">{t("Size")}</th>
                   {/if}
                 </tr>
               </thead>

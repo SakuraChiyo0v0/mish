@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { NodeRecord } from "@mish/api-types";
 
   import { errorDocs, errorMessage, getChildren } from "../lib/api.js";
@@ -226,8 +227,8 @@
 
 <div class="wrap" class:virtual bind:this={wrap} onscroll={handleScroll}>
   {#if busing.length > 0}
-    <p class="busy" role="status" aria-label="Loading folders">
-      <Spinner size={12} label="Loading folders" />
+    <p class="busy" role="status" aria-label={t("Loading folders")}>
+      <Spinner size={12} label={t("Loading folders")} />
       <span>Loading {busing.length} folder{busing.length > 1 ? "s" : ""}…</span>
     </p>
   {/if}
@@ -238,7 +239,7 @@
         <th class="icon"></th>
         <th class="name" aria-sort={ariaSort("name")}>
           <button type="button" onclick={() => toggleSort("name")}>
-            <span>Name</span>
+            <span>{t("Name")}</span>
             {#if sortKey === "name"}
               <span class="sort-icon">
                 <Icon name={sortDir === "asc" ? "chevron-up" : "chevron-down"} size={12} />
@@ -248,7 +249,7 @@
         </th>
         <th class="num alloc" aria-sort={ariaSort("sizeAlloc")}>
           <button type="button" onclick={() => toggleSort("sizeAlloc")}>
-            <span>Allocated</span>
+            <span>{t("Allocated")}</span>
             {#if sortKey === "sizeAlloc"}
               <span class="sort-icon">
                 <Icon name={sortDir === "asc" ? "chevron-up" : "chevron-down"} size={12} />
@@ -258,7 +259,7 @@
         </th>
         <th class="num apparent" aria-sort={ariaSort("sizeApparent")}>
           <button type="button" onclick={() => toggleSort("sizeApparent")}>
-            <span>Apparent</span>
+            <span>{t("Apparent")}</span>
             {#if sortKey === "sizeApparent"}
               <span class="sort-icon">
                 <Icon name={sortDir === "asc" ? "chevron-up" : "chevron-down"} size={12} />
@@ -268,7 +269,7 @@
         </th>
         <th class="num items" aria-sort={ariaSort("children")}>
           <button type="button" onclick={() => toggleSort("children")}>
-            <span>Items</span>
+            <span>{t("Items")}</span>
             {#if sortKey === "children"}
               <span class="sort-icon">
                 <Icon name={sortDir === "asc" ? "chevron-up" : "chevron-down"} size={12} />
@@ -293,7 +294,7 @@
         >
           <td class="chev">
             {#if busing.includes(row.node.id)}
-              <Spinner size={12} label="Loading folder" />
+              <Spinner size={12} label={t("Loading folder")} />
             {:else if row.node.kind === "directory"}
               <button
                 type="button"
@@ -338,15 +339,15 @@
     <p class="empty err" role="alert">
       {errorMessage(error)}
       {#if errorDocs(error)}
-        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">How to fix</a>
+        <a class="error-fix" href={errorDocs(error)} target="_blank" rel="noreferrer">{t("How to fix")}</a>
       {/if}
     </p>
   {/if}
   {#if !hasRoot}
-    <p class="empty">Select a snapshot to see its tree.</p>
+    <p class="empty">{t("Select a snapshot to see its tree.")}</p>
   {/if}
   {#if hasRoot && rows.length === 0}
-    <p class="empty">No items in this snapshot.</p>
+    <p class="empty">{t("No items in this snapshot.")}</p>
   {/if}
 </div>
 

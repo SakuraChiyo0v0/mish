@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { HeatmapResponse } from "@mish/api-types";
 
   import { formatBytes } from "../lib/format.js";
@@ -48,12 +49,12 @@
   </div>
 
   <div class="legend">
-    <span class="muted">less</span>
+    <span class="muted">{t("less")}</span>
     <span class="swatch" style="--i: 0.15"></span>
     <span class="swatch" style="--i: 0.45"></span>
     <span class="swatch" style="--i: 0.75"></span>
     <span class="swatch" style="--i: 1"></span>
-    <span class="muted">more (bytes)</span>
+    <span class="muted">{t("more (bytes)")}</span>
   </div>
 </div>
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { DriveInfo, ScanSummary } from "@mish/api-types";
   import { onMount } from "svelte";
 
@@ -81,7 +82,7 @@
   </button>
 
   {#if open}
-    <ul class="menu" role="listbox" aria-label="Snapshots">
+    <ul class="menu" role="listbox" aria-label={t("Snapshots")}>
       {#each scans as scan (scan.id)}
         {@const meta = stateMeta(scan.state)}
         <li>

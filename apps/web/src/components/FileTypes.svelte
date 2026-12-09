@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { HistogramBucket } from "@mish/api-types";
 
   import { groupByFileType } from "../lib/file-types.js";
@@ -28,10 +29,10 @@
 {#if groups.length > 0}
   <div class="file-types">
     <div class="head">
-      <h3>Main file types</h3>
+      <h3>{t("Main file types")}</h3>
       <span class="muted">{formatBytes(total)} in scope</span>
       {#if selected !== null}
-        <button type="button" class="link" onclick={() => onselect(null)}>Clear filter</button>
+        <button type="button" class="link" onclick={() => onselect(null)}>{t("Clear filter")}</button>
       {/if}
     </div>
     <ul class="groups">

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { NodeKind, Tile } from "@mish/api-types";
 
   import { colorForExtension, colorForKey, extensionOf, type ColorMode } from "../lib/color.js";
@@ -193,7 +194,7 @@
     bind:this={canvas}
     role="button"
     tabindex="0"
-    aria-label="Disk usage treemap"
+    aria-label={t("Disk usage treemap")}
     onclick={handleClick}
     onmousemove={handleMove}
     onmouseleave={handleLeave}

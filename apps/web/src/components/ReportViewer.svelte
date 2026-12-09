@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from "../lib/i18n";
   import type { HierarchyNode } from "@mish/api-types";
 
   import { formatBytes } from "../lib/format.js";
@@ -43,23 +44,23 @@
 <div class="report">
   <dl class="meta">
     <div>
-      <dt>Type</dt>
+      <dt>{t("Type")}</dt>
       <dd>{reportTypeLabel(report.type)}</dd>
     </div>
     <div>
-      <dt>View</dt>
+      <dt>{t("View")}</dt>
       <dd>{report.view}</dd>
     </div>
     <div>
-      <dt>Created</dt>
+      <dt>{t("Created")}</dt>
       <dd>{createdLabel}</dd>
     </div>
     <div>
-      <dt>Snapshot</dt>
+      <dt>{t("Snapshot")}</dt>
       <dd title={report.snapshot.id ?? ""}>{report.snapshot.root ?? report.snapshot.id ?? "—"}</dd>
     </div>
     <div class="wide">
-      <dt>Scope</dt>
+      <dt>{t("Scope")}</dt>
       <dd title={scopeLabel}>{scopeLabel}</dd>
     </div>
   </dl>
@@ -85,7 +86,7 @@
   {#if report.type === "tree" || report.type === "mixed"}
     {#if flat}
       <div class="tree-head">
-        <h3>Tree</h3>
+        <h3>{t("Tree")}</h3>
         <span class="muted">
           {flat.total.toLocaleString()} node{flat.total === 1 ? "" : "s"}
           {#if flat.truncated}
